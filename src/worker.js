@@ -63,7 +63,7 @@ function leaguePositions(L) { // positions a league can start (NFL: drives the p
 // a promise settled by another request, and that request then hangs until the runtime kills it.
 // Anything that holds promises (limiter queue, in-flight loads) lives in the per-request scope.
 const scope = new AsyncLocalStorage();
-const newScope = () => ({ inflight: 0, waiters: [] });
+const newScope = () => ({ inflight: 0, waiters: [], loads: new Map() });
 const MAX_INFLIGHT = 6; // Workers' simultaneous open connections per request
 async function slot(s) { if (s.inflight < MAX_INFLIGHT) { s.inflight++; return; } await new Promise((r) => s.waiters.push(r)); }
 // Hand the slot straight to the next waiter so a new caller cannot take it in between.
@@ -93,7 +93,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const short = (u) => u.replace(/^https:\/\/[^/]+/, "");
 const v1 = (path, ttl = 30) => get(V1 + path, ttl);
 
-// ---------- players (per sport, compact, small LRU) ----------
+// ---------- players (per sport, compact, small LRU, one load per request) ----------
 const KEEP = ["player_id", "full_name", "first_name", "last_name", "position", "fantasy_positions", "team", "status", "active", "injury_status", "injury_body_part", "injury_notes", "injury_start_date", "search_rank", "age", "years_exp", "depth_chart_position", "depth_chart_order", "college", "number", "height", "weight", "birth_date"];
 const pcache = new Map(); // sport -> {at, data}
 const BIG_SPORTS = ["clubsoccer", "intlsoccer"]; // 19 MB+ maps: never loaded whole
@@ -101,6 +101,12 @@ async function players(sport = "nfl") {
 	if (BIG_SPORTS.includes(sport)) throw new Error("The " + sport + " player list is too large to search here; use get_player with a player_id.");
 	const c = pcache.get(sport);
 	if (c && Date.now() - c.at < 12 * 3600e3) return c.data;
+	const s = scope.getStore();
+	if (!s) return loadPlayers(sport);
+	if (!s.loads.has(sport)) s.loads.set(sport, loadPlayers(sport).finally(() => s.loads.delete(sport)));
+	return s.loads.get(sport);
+}
+async function loadPlayers(sport) {
 	const raw = (await v1("/players/" + sport, 86400)) || {};
 	const out = {};
 	for (const id in raw) { const p = raw[id]; if (!p) continue; const q = {}; for (const k of KEEP) if (p[k] != null) q[k] = p[k]; if (!q.player_id) q.player_id = id; out[id] = q; }
