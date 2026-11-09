@@ -1,0 +1,12 @@
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+const url = new URL(process.env.MCP_URL);
+const c = new Client({ name: "sdk-test", version: "1.0.0" });
+await c.connect(new StreamableHTTPClientTransport(url, { requestInit: { headers: { "User-Agent": "Mozilla/5.0" } } }));
+console.log("negotiated", c.getServerVersion(), "protocol", c.transport.protocolVersion ?? "(n/a)");
+const { tools } = await c.listTools(); console.log("tools", tools.length);
+const r = await c.callTool({ name: "get_free_agents", arguments: { league_id: "1389752965882998784", position: "K", limit: 3 } });
+console.log("call ok", !r.isError, JSON.stringify(r.structuredContent).slice(0, 150));
+const bad = await c.callTool({ name: "get_league", arguments: { league_id: "x" } }).catch(e => ({ thrown: e.message }));
+console.log("bad args", JSON.stringify(bad).slice(0, 150));
+await c.close();

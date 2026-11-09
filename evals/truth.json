@@ -1,0 +1,180 @@
+{
+ "1": [
+  "Midnight Meat Train",
+  "LJM Bonanza"
+ ],
+ "2": "5-3",
+ "4": {
+  "rec": 0.5,
+  "pass_td": 4.0
+ },
+ "11": {
+  "teams": 10,
+  "playoff_start": 15
+ },
+ "12": "lukemanthe",
+ "8": {
+  "count": 618048,
+  "player_id": "6130"
+ },
+ "9": {
+  "count": 10287,
+  "player_id": "1801"
+ },
+ "10": {
+  "picked_by": "fngwana",
+  "player": "Jahmyr Gibbs"
+ },
+ "41": {
+  "rounds": 15,
+  "type": "snake"
+ },
+ "13": 25.44,
+ "16": {
+  "week": 3,
+  "leg": 3,
+  "season_type": "regular",
+  "season": "2026",
+  "league_season": "2026",
+  "previous_season": "2025",
+  "season_start_date": "2026-10-20",
+  "display_week": 3,
+  "league_create_season": "2026",
+  "league_create_season_start_date": "2026-10-20",
+  "season_has_scores": true
+ },
+ "45": 9,
+ "18": [
+  "PG",
+  "SG",
+  "G",
+  "SF",
+  "PF",
+  "F",
+  "C",
+  "UTIL",
+  "UTIL"
+ ],
+ "20": {
+  "reb": 1.2,
+  "ast": 1.5,
+  "stl": 3.0
+ },
+ "17": [],
+ "7": [
+  "CHI",
+  "DEN",
+  "PHI",
+  "TB"
+ ],
+ "22": {
+  "coach": "Andy Reid",
+  "bye": "5"
+ },
+ "21": {
+  "home_team": "ATL",
+  "away_team": "CIN",
+  "home_score": 17,
+  "away_score": 34
+ },
+ "27": 0,
+ "28": [
+  [
+   2,
+   9
+  ],
+  [
+   4,
+   8
+  ]
+ ],
+ "29": {
+  "type": 0,
+  "waiver_type": 2
+ },
+ "26": [
+  [
+   [
+    "12474"
+   ],
+   6
+  ],
+  [
+   [
+    "1479"
+   ],
+   1
+  ],
+  [
+   [
+    "8132"
+   ],
+   6
+  ],
+  [
+   [
+    "HOU"
+   ],
+   0
+  ]
+ ],
+ "38": {
+  "n": 12,
+  "commish": [
+   "Dorfeus"
+  ]
+ },
+ "39": [
+  [
+   "ericnumeric",
+   105.42
+  ],
+  [
+   "MisssingMahomes",
+   137.92
+  ]
+ ],
+ "30": {
+  "total": 296.18,
+  "best_week": 6,
+  "best": 31.48
+ },
+ "44": [
+  "PIT",
+  21.0
+ ],
+ "25": {
+  "owned": 99.6,
+  "started": 99.2
+ },
+ "37": false,
+ "42": {
+  "max": 4,
+  "teams": [
+   "CLE",
+   "DAL",
+   "HOU",
+   "IND",
+   "MEM",
+   "MIL",
+   "NOP",
+   "NYK",
+   "OKC",
+   "PHX",
+   "SAS",
+   "TOR",
+   "UTA",
+   "WAS"
+  ]
+ },
+ "34": [
+  [
+   "Midnight Meat Train",
+   "complete"
+  ],
+  [
+   "LJM Bonanza",
+   "pre_draft"
+  ]
+ ]
+}

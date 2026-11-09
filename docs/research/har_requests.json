@@ -1,0 +1,242 @@
+[
+ {
+  "m": "GET",
+  "u": "https://sleeper.com/",
+  "post": ""
+ },
+ {
+  "m": "POST",
+  "u": "https://sleeper.com/api/monitoring?o=34317&p=4506197474541568&r=us",
+  "post": "{\"sent_at\":\"2026-11-08T21:32:33.356Z\",\"sdk\":{\"name\":\"sentry.javascript.nextjs\",\"version\":\"10.45.0\"},\"dsn\":\"https://94255501828840047e52be686e2b76d6@o34317.ingest.us.sentry.io/4506197474541568\"}\n{\"type\":\"session\"}\n{\"sid\":\"188019aaf4614d3b8fe0d3fdcb18e2b4\",\"init\":true,\"started\":\"2026-11-08T21:32:33.35"
+ },
+ {
+  "m": "POST",
+  "u": "https://sleeper.com/fsvc/v1/rgstr?k=client-KZ4ckbc3DnSbAPm1FvixoRdm9CkYGZmhMnpr1vJy0tT&st=javascript-client-react&sv=3.33.0&t=1794173556108&sid=9566e708-76e1-4e78-b3fa-2cd7fdaaeae6&ec=1",
+  "post": "{\"events\":[{\"eventName\":\"auto_capture::page_view\",\"value\":\"https://sleeper.com/\",\"metadata\":{\"sessionID\":\"9566e708-76e1-4e78-b3fa-2cd7fdaaeae6\",\"page_url\":\"https://sleeper.com/\",\"title\":\"⚡ Scores - Sleeper\",\"current_url\":\"https://sleeper.com/\",\"user_agent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKi"
+ },
+ {
+  "m": "POST",
+  "u": "https://sleeper.com/fsvc/v1/initialize?k=client-KZ4ckbc3DnSbAPm1FvixoRdm9CkYGZmhMnpr1vJy0tT&st=javascript-client-react&sv=3.33.0&t=1794173556109&sid=9566e708-76e1-4e78-b3fa-2cd7fdaaeae6&se=1",
+  "post": "91HbsVnb6ICbyV1ajFmYsxWYmJCLiYTZhVWYhRmZ3Q2Yy0SYmNjYtgzNlRTLxUmN30COwcTZ2YTN5IiOiQUSu9WazNXZzJCLigjN4UTM3UDM4MWNk1SO1QGOtUDZ1QTLzUGNz0yMlJDZ0MTN0IiOiQUSlxmYhR3ciwiI05WZpx2YtQHcpJ3YzFmdhpmI6ISZwlHVrR2ciwiIw4yMz4yMiojIu9WazJXZWtGZzJye6ISY0FGZhRXZNdWazRXY0NnIswGb15mOi0Wdzt2Ylh2YfxGb1ZmIsU2csFmZ6ICZlR3c"
+ },
+ {
+  "m": "GET",
+  "u": "https://sleeper.com/picks?_rsc=tTB6LO6pNnoFcafo",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://sleeper.com/fantasy?_rsc=tTB6LO6pNnoFcafo",
+  "post": ""
+ },
+ {
+  "m": "POST",
+  "u": "https://analytics.google.com/g/collect?v=2&tid=G-QEMDVZ8GRQ&gtm=45je6b41v9133457321za208zd9133457321xf1&_p=1794173556049&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAGAC&cid=117282079.1794173556&frm=0&pscdl=noapi&rcb=18&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0%7CChromium%3B153.0.8010.12&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=en-us&gaf=2&_s=1&tag_exp=115938465~115938468~118897920~118897930~120213116~120385422~120412528~120420414~120469145~120469153~121246026~121246034~121284210~123814185~124013660&sid=1794173556&sct=1&seg=0&dl=https%3A%2F%2Fsleeper.com%2F&dt=%E2%9A%A1%20Scores%20-%20Sleeper&en=page_view&_fv=1&_nsi=1&_ss=1&_ee=1&tfd=4936",
+  "post": ""
+ },
+ {
+  "m": "POST",
+  "u": "https://sleeper.com/amplitude",
+  "post": "{\"api_key\":\"7570cf8bedd3258a19252db7b0770eb7\",\"events\":[{\"device_id\":\"96e3a5d7-7c25-4ba6-876c-63f1b3b1a5ad\",\"session_id\":1794173556364,\"time\":1794173556869,\"platform\":\"Web\",\"language\":\"en-US\",\"ip\":\"$remote\",\"insert_id\":\"92508d32-a783-41c9-a929-e8fa4c6293f1\",\"event_type\":\"WEBPAGE_VIEW\",\"event_propert"
+ },
+ {
+  "m": "POST",
+  "u": "https://sleeper.app/graphql",
+  "post": "{\"operationName\":\"getFavoriteTeams\",\"query\":\"#graphql\\n          query getFavoriteTeams($userId: String) {\\n            get_favorite_teams(user_id: $userId){\\n              active\\n              aliases\\n              metadata\\n              name\\n              sport\\n              team\\n           "
+ },
+ {
+  "m": "GET",
+  "u": "https://api.sleeper.app/competitions/clubsoccer",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://api.sleeper.app/competitions/intlsoccer",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://api.sleeper.app/stats/nfl/date/2026-11-08?order_by=pts_std_dfs",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://api.sleeper.app/stats/nfl/date/2026-11-05?order_by=pts_std_dfs",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://api.sleeper.app/scores/cbb/date/2026-11-08",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://sleeper.com/leagues/1389752965882998784",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://connect.facebook.net/signals/config/799330133745250?v=2.9.438&r=stable&domain=sleeper.com&hme=4453c87d489b6902031c012cadd2731893cd69feb64fe8a61b339727247a7703&ex_m=118%2C242%2C171%2C27%2C82%2C83%2C162%2C78%2C77%2C11%2C181%2C102%2C20%2C153%2C141%2C46%2C85%2C90%2C149%2C176%2C183%2C8%2C4%2C5%2C7%2C6%2C3%2C103%2C115%2C161%2C72%2C185%2C110%2C184%2C211%2C263%2C37%2C84%2C283%2C282%2C281%2C14%2C25%2C28%2C40%2C62%2C117%2C68%2C10%2C73%2C111%2C112%2C113%2C119%2C144%2C38%2C36%2C146%2C147%2C148%2C143%2C142%2C172%2C86%2C175%2C173%2C174%2C57%2C69%2C67%2C137%2C19%2C179%2C52%2C333%2C334%2C335%2C332%2C32%2C17%2C31%2C18%2C33%2C34%2C35%2C55%2C163%2C87%2C126%2C22%2C24%2C51%2C47%2C49%2C48%2C95%2C104%2C108%2C124%2C160%2C164%2C53%2C125%2C29%2C26%2C133%2C79%2C43%2C166%2C165%2C167%2C157%2C155%2C30%2C42%2C66%2C123%2C178%2C80%2C21%2C128%2C93%2C76%2C23%2C97%2C98%2C130%2C96%2C151%2C150%2C154%2C109%2C177%2C180%2C41%2C349%2C371%2C256%2C238%2C70%2C239%2C237%2C374%2C365%2C59%2C257%2C121%2C145%2C92%2C135%2C61%2C54%2C56%2C127%2C134%2C140%2C139%2C65%2C74%2C168%2C88%2C89%2C129%2C44%2C39%2C60%2C63%2C114%2C182%2C1%2C138%2C16%2C136%2C12%2C2%2C64%2C105%2C15%2C75%2C71%2C132%2C101%2C100%2C187%2C188%2C106%2C107%2C9%2C116%2C186%2C58%2C158%2C99%2C91%2C81%2C131%2C120%2C169%2C50%2C159%2C0%2C94%2C152%2C156%2C170%2C45%2C122%2C13%2C189",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://www.facebook.com/tr/?id=799330133745250&ev=PageView&dl=https%3A%2F%2Fsleeper.com%2Fleagues%2F1389752965882998784&rl=&if=false&ts=1794173563764&iw=false&sw=1280&sh=720&v=2.9.438&r=stable&ec=0&o=77854&aems=0%3B0&fbp=fb.1.1794173563742.646060859375350074&ler=empty&pmd[title]=Sleeper&pmd[locale]=en&iss=1&ss=%7B%22page_bread_crumbs%22%3A%5B%7B%22rid%22%3A%221733430597709422%22%2C%22v%22%3A%5B%22Sleeper%22%5D%7D%5D%7D&imft=1&tz=0&it=1794173563536&coo=false&expv2[0]=mr0&expv2[1]=pl0&expv2[2]=el2&expv2[3]=bc1&expv2[4]=ra2&expv2[5]=rp2&expv2[6]=ct2&expv2[7]=hf1&expv2[8]=pr0&expv2[9]=dp1&expv2[10]=fw1&expv2[11]=cn1&expv2[12]=tz1&expv2[13]=pe1&expv2[14]=ee1&expv2[15]=bu1&expv2[16]=ta1&expv2[17]=ot1&expv2[18]=hv1&expv2[19]=ep1&expv2[20]=rh0&expv2[21]=ah0&expv2[22]=nv1&expv2[23]=oq0&rqm=GET",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://sleepercdn.com/js/sql-wasm.wasm",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://sleeper.com/login?redirect=%2Fleagues%2F1389752965882998784",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://sleepercdn.com/sleeper-web/public/web-public/images/auth/scenes/fantasy.lottie",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "blob:https://sleeper.com/dec5179b-6389-4ea3-b716-b2677366ac44",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://sleepercdn.com/sleeper-web/public/web-public/vendor/dotlottie/dotlottie-player-0.78.2.wasm",
+  "post": ""
+ },
+ {
+  "m": "POST",
+  "u": "https://api.hcaptcha.com/checksiteconfig?v=58a2633848099317cef7deac21e607b1a41a5b9d&host=sleeper.com&sitekey=3bb6d565-5eb0-425f-acf8-64374f8bbc7b&sc=1&swa=1&spst=1",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://sleepercdn.com/sleeper-web/public/web-public/images/auth/scenes/pickem.webm",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://sleeper.com/leagues/1389752965882998784/matchup",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "blob:https://sleeper.com/bd478867-be7b-479d-a528-90b28a3e502f",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://sleeper.com/players/nfl",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://sleeper.com/players/nfl/4046",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://sleeper.com/draft/nfl/1259974578098434048",
+  "post": ""
+ },
+ {
+  "m": "POST",
+  "u": "https://sleeper.com/graphql",
+  "post": "{\"operationName\":\"get_draft\",\"variables\":{},\"query\":\"query get_draft {\\n        get_draft(sport: \\\"nfl\\\",draft_id: \\\"1259974578098434048\\\"){\\n          created\\n          creators\\n          draft_id\\n          draft_order\\n          last_message_time\\n          last_message_id\\n          last_picke"
+ },
+ {
+  "m": "POST",
+  "u": "https://www.google-analytics.com/j/collect?v=1&_v=j102&a=67135103&t=pageview&_s=1&dl=https%3A%2F%2Fsleeper.com%2Fdraft%2Fnfl%2F1259974578098434048&ul=en-us&dt=Sleeper&sr=1280x720&vp=1280x720&_u=IADAAEABAAAAACAAI~&jid=295141273&gjid=1293171839&cid=117282079.1794173556&tid=G-QEMDVZ8GRQ&_gid=197662624.1794173614&_r=1&_slc=1&z=311640720",
+  "post": ""
+ },
+ {
+  "m": "POST",
+  "u": "https://www.google.com/measurement/conversion?random=1794173614192&cv=11&tid=G-1LF1E2KJ1W&fst=1794173614192&fmt=8&en=page_view&gtm=45je6b41v887643216za208zb9133457321zd9133457321xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938468~118897920~118897930~120213116~120385422~120412526~120420416~120469145~120469153~121191155~121246026~121246034~123814183~124013662&u_w=1280&u_h=720&url=https%3A%2F%2Fsleeper.com%2Fdraft%2Fnfl%2F1259974578098434048&gacid=117282079.1794173556&hn=www.googleadservices.com&frm=0&tiba=Sleeper&npa=0&pscdl=noapi&auid=899787677.1794173614&gtm_ee=1&uaa=x86&uab=64&uafvl=HeadlessChrome%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0%7CChromium%3B153.0.8010.12&uamb=0&uam=&uap=Linux&uapv=&uaw=0&rcb=10",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://www.google.com/measurement/1p-conversion/?random=1022264077&cv=11&tid=G-1LF1E2KJ1W&fst=1794173614192&fmt=8&en=session_start&gtm=45je6b41v887643216za208zb9133457321zd9133457321xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938466~115938468~118897920~118897930~120213116~120385422~120412526~120420416~120469145~120469153~121191155~121246026~121246034~123814183~124013662&u_w=1280&u_h=720&url=https%3A%2F%2Fsleeper.com%2Fdraft%2Fnfl%2F1259974578098434048&gacid=117282079.1794173556&hn=www.googleadservices.com&frm=0&tiba=Sleeper&npa=0&pscdl=noapi&auid=899787677.1794173614&gtm_ee=1&uaa=x86&uab=64&uafvl=HeadlessChrome%3B153.0.8010.12%7CNot_A%2520Brand%3B8.0.0.0%7CChromium%3B153.0.8010.12&uamb=0&uam=&uap=Linux&uapv=&uaw=0&rcb=10&ct_cookie_present=false&crd=CLTesQII8t-xAgit4bECCK_hsQIIobixAgixwbECCLDBsQIIscOxAgiKxbECCMLJsQII1-ixAgi0xrECCOLTsQIIh9uxAgjTxbECCOvMsQII7c6xAgjVz7ECCIrysQII9NqxAgji6rECCOjusQIIuPKxAgiS67ECCPnqsQIInPSxAgiX1LECCMnbsQIIpt2xAgiw3rECCIDbsQIIzeGxAg&cerd=Cgymnb4tyOy-Lbr-vi0&fsk=ChAIgNjA1wYQgOfV05ju3PgsEiwAHpRjSq2njK5SxTWl7b-1G7QIEyTItEBEbveNOkZroPGd05c-Gm-hcjJc-hoCfCM&pscrd=IhMI0qjOx6n5lwMVWMnSBB1CrwFMOhRodHRwczovL3NsZWVwZXIuY29tL0JWQ2hBSWdOakExd1lRd0o3dG1vdjIxdlp5RWl3QTJCSVRWanRHRUl3ZnhxSXAtWUlYNUtjWWY0VmVRVWxmNF9TOGpJYVphOW1LMkFiUVNacnpiOTA0ZXd6DAgJYggIABAAGAAgAA",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://sleeper.com/i/BangGoBoom",
+  "post": ""
+ },
+ {
+  "m": "POST",
+  "u": "https://www.googletagmanager.com/gtag/amp?__amp_source_origin=https%3A%2F%2Fsleeper.com",
+  "post": "{\"vars\":{\"gtag_id\":\"G-QEMDVZ8GRQ\",\"config\":{\"G-QEMDVZ8GRQ\":{\"groups\":\"default\"}}},\"configRewriter\":{\"vars\":{\"st\":\"1794173619171\",\"ct\":\"1794173619170\",\"sc\":\"1\",\"gclsrc\":\"\",\"hasGcl\":\"0\",\"hasDcl\":\"0\",\"hasExtRef\":\"0\",\"hasDocRef\":\"0\"}}}"
+ },
+ {
+  "m": "GET",
+  "u": "https://www.google-analytics.com/g/collect?v=2&tid=G-QEMDVZ8GRQ&cid=117282079.1794173556&ul=en-us&sr=1280x720&sid=1794173619&sct=1&seg=1&dl=https%3A%2F%2Fsleeper.com%2Fi%2FBangGoBoom&dr=&dt=Invite%20Expired&en=page_view&_ee=1&_s=1&_et=0&uaa=x86&uab=64&uafvl=%5B%7B%22brand%22%3A%22HeadlessChrome%22%2C%22version%22%3A%22153.0.8010.12%22%7D%2C%7B%22brand%22%3A%22Not_A%20Brand%22%2C%22version%22%3A%228.0.0.0%22%7D%2C%7B%22brand%22%3A%22Chromium%22%2C%22version%22%3A%22153.0.8010.12%22%7D%5D&uamb=0&uam=&uap=Linux&uapv=&uaw=0&_fv=1&_p=1524630627&_ss=1&dma=0&ep.groups=default&gtm=45De1110&npa=0",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://sleeper.com/trending",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://sleeper.com/404",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://sleeper.com/picks/regulatory?_rsc=NVY_Po1F9iQ5rdlS",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://sleeper.com/company?_rsc=NVY_Po1F9iQ5rdlS",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://sleeper.com/football-pickem?_rsc=NVY_Po1F9iQ5rdlS",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://sleeper.com/football-survivor?_rsc=NVY_Po1F9iQ5rdlS",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://sleeper.com/chopped?_rsc=NVY_Po1F9iQ5rdlS",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://sleeper.com/fantasy-football?_rsc=NVY_Po1F9iQ5rdlS",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://sleeper.com/mockdraft?_rsc=NVY_Po1F9iQ5rdlS",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://sleeper.com/fantasy-football-rankings",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://sleeper.com/nfl/schedule",
+  "post": ""
+ },
+ {
+  "m": "GET",
+  "u": "https://sleeper.com/players/nba",
+  "post": ""
+ }
+]

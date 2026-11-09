@@ -1,0 +1,8 @@
+node_modules/
+.wrangler/
+test/_lineups.json
+test/_*.out
+evals/log_*.jsonl
+evals/answers*.json
+dist/
+.DS_Store

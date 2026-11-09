@@ -1,0 +1,20 @@
+import { call } from "./local.mjs";
+const L="1389752965882998784", NBA="1404691740555841536"; let f=0; const t=(n,c,i)=>{if(!c){f++;console.log("FAIL",n,JSON.stringify(i??"").slice(0,200));}};
+const ro=(await call("get_rosters",{league_id:L})).structuredContent; const taken=new Set(ro.rosters.flatMap(r=>[...r.starters,...r.bench,...r.reserve,...r.taxi].map(p=>p.id)));
+for (const lg of [L,NBA]) { const fa=(await call("get_free_agents",{league_id:lg,limit:40})).structuredContent.players; const tk=lg===L?taken:new Set((await call("get_rosters",{league_id:NBA})).structuredContent.rosters.flatMap(r=>[...r.starters,...r.bench,...r.reserve,...r.taxi].map(p=>p.id)));
+  t("FA not rostered "+lg, fa.every(p=>!tk.has(p.id)), fa.filter(p=>tk.has(p.id))); t("FA sorted "+lg, fa.every((p,i)=>i===0||(fa[i-1].proj??-1)>=(p.proj??-1))); t("FA healthy "+lg, fa.every(p=>!["Out","IR","Sus","Suspended"].includes(p.injury))); t("FA count "+lg, fa.length===40, fa.length);}
+t("standings sorted", ro.rosters.every((r,i)=>i===0||ro.rosters[i-1].wins>r.wins||(ro.rosters[i-1].wins===r.wins&&ro.rosters[i-1].points_for>=r.points_for)));
+const s=(await call("search_players",{query:"josh allen"})).structuredContent.players; t("exact name first", s[0].name==="Josh Allen", s[0]);
+const k=(await call("get_free_agents",{league_id:L,position:"K",limit:5})).structuredContent.players; t("position filter", k.length===5&&k.every(p=>p.positions.includes("K")), k);
+const sch=(await call("get_schedule",{week:9})).structuredContent; t("bye teams", Array.isArray(sch.teams_on_bye)&&sch.games.length*2+sch.teams_on_bye.length===32, [sch.games.length,sch.teams_on_bye]);
+const my=(await call("get_my_roster",{username:"BangGoBoom",league_id:L})).structuredContent; const lg=(await call("get_league",{league_id:L})).structuredContent; t("slot names", my.starters.map(p=>p.slot).join()===lg.starting_slots.join(), [my.starters.map(p=>p.slot),lg.starting_slots]);
+const st=(await call("get_sport_state",{})).structuredContent.state; t("default week = current", my.week===st.leg, [my.week, st.leg]);
+const m=(await call("get_matchup",{username:"BangGoBoom",league_id:L})).structuredContent; t("projected = sum starters", Math.abs(m.you.projected-m.you.starters.reduce((a,p)=>a+(p.proj||0),0))<0.02);
+const tr=(await call("get_trending_players",{league_id:L,limit:10})).structuredContent.players; t("trending FA flag", tr.every(p=>p.free_agent===!taken.has(p.id)), tr);
+const h=(await call("get_player_history",{player_id:"4046",season:"2025"})).structuredContent; t("history total", Math.abs(h.total-h.weeks.reduce((a,w)=>a+(w.points||0),0))<0.02 && h.weeks.length>=15, h.weeks.length);
+const u=(await call("get_user",{username:"BangGoBoom"})).structuredContent; t("no private fields", !("email" in u)&&!("phone" in u)&&!("token" in u), u);
+const tx=(await call("get_transactions",{league_id:L,week:8,type:"waiver"})).structuredContent.transactions; t("tx filter", tx.length>0&&tx.every(x=>x.type==="waiver"));
+const ac=(await call("search_players",{query:"andre carter"})).structuredContent.players; t("exact beats substring", ac[0].name==="Andre Carter", ac.map(x=>x.name));
+const ps=(await call("get_player_stats",{week:8,limit:500})).structuredContent.players; t("no TEAM_ rows", ps.length>100&&ps.every(x=>!/^TEAM_/.test(x.id)), ps.length);
+const dc=(await call("get_depth_chart",{team:"KC"})).structuredContent.depth_chart; t("depth chart QB1 Mahomes", dc.QB&&dc.QB[0].name==="Patrick Mahomes"&&dc.QB[0].depth===1, dc.QB);
+console.log("invariants failed:",f); process.exit(f?1:0);

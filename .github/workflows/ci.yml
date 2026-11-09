@@ -1,0 +1,42 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: npm ci
+      - run: pip install numpy scipy
+      - name: Protocol conformance
+        run: node test/protocol.mjs
+      - name: Behaviour invariants
+        run: node test/invariants.mjs
+      - name: Output schemas
+        run: node test/schema_check.mjs
+      - name: Advice tools (exact optimality, legality)
+        run: node test/advice.mjs
+      - name: Scoring parity vs Sleeper
+        run: node test/parity.mjs 1389752965882998784 1355020740948168704 && node test/parity_nba2.mjs 1404691740555841536
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Deploy to Cloudflare Workers
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Smoke test production
+        run: sleep 15 && node test/protocol.mjs && node test/smoke.mjs
+        env: { MCP_URL: "https://sleeper-mcp.theory-of-mars.workers.dev/mcp" }

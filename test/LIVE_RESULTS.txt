@@ -1,0 +1,34 @@
+protocol: 233 passed, 0 failed
+invariants failed: 0
+file:///tmp/claude-0/-home-claude/b9fc9047-d476-5322-97f9-f2f103b6c04a/scratchpad/sleeper_mcp/test/schema_check.mjs:20
+  if (r.isError) { errs++; console.log("TOOL ERROR", n, JSON.stringify(a), r.content[0].text); continue; }
+        ^
+
+TypeError: Cannot read properties of undefined (reading 'isError')
+    at file:///tmp/claude-0/-home-claude/b9fc9047-d476-5322-97f9-f2f103b6c04a/scratchpad/sleeper_mcp/test/schema_check.mjs:20:9
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+Node.js v22.23.4
+TOOL ERROR get_matchup {"username":"BangGoBoom","league_id":"1404691740555841536"} BangGoBoom has no roster in league 1404691740555841536
+errors: 0
+load: 100 concurrent, 0 errors, p50 390ms p95 687ms wall 870ms
+file:///tmp/claude-0/-home-claude/b9fc9047-d476-5322-97f9-f2f103b6c04a/scratchpad/sleeper_mcp/test/advice.mjs:70
+let anyMoves = 0; for (const r of ro) { const wv = (await call("suggest_waivers", { username: r.owner_id, league_id: L, limit: 3 })).structuredContent; anyMoves += wv.moves.length; if (wv.moves[0]) { const prot = (await call("suggest_waivers", { username: r.owner_id, league_id: L, limit: 3, protect: wv.moves.filter((m) => m.drop).map((m) => m.drop.id) })).structuredContent; t("protect respected", prot.moves.every((m) => !m.drop || !wv.moves.some((x) => x.drop && x.drop.id === m.drop.id)), prot.moves.map((m) => m.drop && m.drop.name)); } }
+                                                                                                                                     ^
+
+TypeError: Cannot read properties of undefined (reading 'structuredContent')
+    at file:///tmp/claude-0/-home-claude/b9fc9047-d476-5322-97f9-f2f103b6c04a/scratchpad/sleeper_mcp/test/advice.mjs:70:134
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+Node.js v22.23.4
+file:///tmp/claude-0/-home-claude/b9fc9047-d476-5322-97f9-f2f103b6c04a/scratchpad/sleeper_mcp/test/parity.mjs:12
+    for (let i=0;i<ids.length;i+=100){const st=(await call("get_player_stats",{league_id:L,week:w,player_ids:ids.slice(i,i+100),limit:500})).structuredContent; for(const p of st.players) mine[p.id]=p.points;}
+                                                                                                                                             ^
+
+TypeError: Cannot read properties of undefined (reading 'structuredContent')
+    at file:///tmp/claude-0/-home-claude/b9fc9047-d476-5322-97f9-f2f103b6c04a/scratchpad/sleeper_mcp/test/parity.mjs:12:142
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+Node.js v22.23.4
+nonzero players 305 explained by per-game scoring 305 zero-point (never started) 70
+drift: 42 endpoints, 0 breaking changes

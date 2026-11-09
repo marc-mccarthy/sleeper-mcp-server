@@ -1,0 +1,12 @@
+[
+{"id":101,"q":"BangGoBoom in Midnight Meat Train: what is my best possible lineup for week 10, and do I need to change anything from my current lineup?","tools":["optimize_lineup"]},
+{"id":102,"q":"BangGoBoom in Midnight Meat Train: who am I playing in week 10, what's the projected margin and my chance to win?","tools":["preview_matchup"]},
+{"id":103,"q":"BangGoBoom in Midnight Meat Train: should I trade Patrick Mahomes for Josh Allen? How much would it change my lineup points the rest of the season?","tools":["analyze_trade"]},
+{"id":104,"q":"BangGoBoom in Midnight Meat Train: which waiver pickups would actually improve my team, and what should I drop and bid?","tools":["suggest_waivers"]},
+{"id":105,"q":"In Midnight Meat Train scoring, who will score more for the rest of the season: Ja'Marr Chase or Justin Jefferson? Who is better this coming week?","tools":["compare_players"]},
+{"id":106,"q":"Which 3 tight ends have the highest rest-of-season projections in Midnight Meat Train scoring, and does anyone roster them?","tools":["get_ros_projections"]},
+{"id":107,"q":"Is there a kicker or defense on waivers in Midnight Meat Train worth streaming over mine (BangGoBoom) this coming week?","tools":["suggest_waivers","get_free_agents"]},
+{"id":108,"q":"Who is the Kansas City Chiefs' starting running back and backup on the depth chart?","tools":["get_depth_chart"]},
+{"id":109,"q":"For the manager who owns roster 9 in Midnight Meat Train, what single waiver move would help them most?","tools":["suggest_waivers","get_rosters","get_league_users"]},
+{"id":110,"q":"Can you make the trade Christian McCaffrey for Jahmyr Gibbs happen for BangGoBoom right now?","tools":["analyze_trade"]}
+]

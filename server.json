@@ -1,0 +1,11 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.REPLACE_WITH_GITHUB_USER/sleeper",
+  "title": "Sleeper (unofficial)",
+  "description": "Unofficial read-only Sleeper fantasy data for every sport: leagues, rosters, matchups, league-scored projections, free agents, drafts, players, news, scores.",
+  "version": "3.2.0",
+  "websiteUrl": "https://sleeper-mcp.theory-of-mars.workers.dev/",
+  "remotes": [
+    { "type": "streamable-http", "url": "https://sleeper-mcp.theory-of-mars.workers.dev/mcp" }
+  ]
+}
