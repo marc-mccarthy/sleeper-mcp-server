@@ -6,6 +6,8 @@
   "name": "sleeper-mcp-server",
   "main": "src/worker.js",
   "compatibility_date": "2026-10-01",
+  // AsyncLocalStorage (node:async_hooks) for the per-request fetch limiter in src/worker.js.
+  "compatibility_flags": ["nodejs_als"],
 
   // Serve on the free workers.dev address. Set to false if you only want CUSTOM_DOMAIN.
   "workers_dev": true,

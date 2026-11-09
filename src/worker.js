@@ -4,6 +4,7 @@
 // Not affiliated with or endorsed by Sleeper. Data: api.sleeper.app (official, documented) and
 // api.sleeper.com (used by the Sleeper app, undocumented). Every point total is scored with the
 // league's own scoring_settings when a league_id is given.
+import { AsyncLocalStorage } from "node:async_hooks";
 const VERSION = "3.2.0";
 const NAME = "sleeper";
 const MODERN = ["2026-07-28"];
@@ -57,11 +58,23 @@ function leaguePositions(L) { // positions a league can start (NFL: drives the p
 	return [...s];
 }
 
-// ---------- outbound HTTP: edge cache + one retry ----------
+// ---------- outbound HTTP: edge cache + per-request limiter + one retry ----------
 // Module-level caches hold resolved data only, never promises: Workers cancels a request that awaits
 // a promise settled by another request, and that request then hangs until the runtime kills it.
+// Anything that holds promises (limiter queue, in-flight loads) lives in the per-request scope.
+const scope = new AsyncLocalStorage();
+const newScope = () => ({ inflight: 0, waiters: [] });
+const MAX_INFLIGHT = 6; // Workers' simultaneous open connections per request
+async function slot(s) { if (s.inflight < MAX_INFLIGHT) { s.inflight++; return; } await new Promise((r) => s.waiters.push(r)); s.inflight++; }
+function release(s) { s.inflight--; const w = s.waiters.shift(); if (w) w(); }
 class UpstreamError extends Error { constructor(msg, status) { super(msg); this.status = status; } }
-async function get(url, ttl, { allowEmpty = true } = {}) {
+async function get(url, ttl, opts) {
+	const s = scope.getStore();
+	if (!s) return fetchJson(url, ttl, opts);
+	await slot(s);
+	try { return await fetchJson(url, ttl, opts); } finally { release(s); }
+}
+async function fetchJson(url, ttl, { allowEmpty = true } = {}) {
 	for (let attempt = 0; ; attempt++) {
 		let res;
 		try { res = await fetch(url, { headers: { "User-Agent": "sleeper-mcp/" + VERSION, Accept: "application/json" }, cf: { cacheTtl: ttl, cacheEverything: true } }); }
@@ -1105,8 +1118,8 @@ function originOk(o) {
 }
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Accept, Authorization, MCP-Protocol-Version, Mcp-Method, Mcp-Name, Mcp-Session-Id, Last-Event-ID", "Access-Control-Expose-Headers": "MCP-Protocol-Version" };
 const J = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", ...CORS } });
-export default {
-	async fetch(request) {
+const app = {
+	async serve(request) {
 		const url = new URL(request.url);
 		if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
 		if (url.pathname === "/" || url.pathname === "/health") return J({ name: NAME, version: VERSION, endpoint: "/mcp", protocol_versions: SUPPORTED, tools: TOOL_ORDER, unofficial: true, source: "https://docs.sleeper.com" });
@@ -1127,3 +1140,4 @@ export default {
 		return J(out, status);
 	},
 };
+export default { fetch: (request) => scope.run(newScope(), () => app.serve(request)) };
