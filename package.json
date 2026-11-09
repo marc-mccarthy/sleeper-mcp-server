@@ -8,7 +8,7 @@
   "scripts": {
     "test": "node test/protocol.mjs && node test/invariants.mjs && node test/schema_check.mjs && node test/advice.mjs && node test/smoke.mjs",
     "test:parity": "node test/parity.mjs 1389752965882998784 1355020740948168704 && node test/parity_nba2.mjs 1404691740555841536",
-    "test:live": "MCP_URL=https://sleeper-mcp-server.theory-of-mars.workers.dev/mcp npm test",
+    "test:live": "node --env-file=.env -e \"if (!process.env.MCP_URL) { console.error('test:live: MCP_URL is not set in .env'); process.exit(1) } require('child_process').execSync('npm test', { stdio: 'inherit' })\"",
     "test:mutation": "python3 test/mutate.py && python3 test/mutate_advice.py",
     "drift": "python3 test/drift.py",
     "docs": "node scripts/gen_tools.mjs",
