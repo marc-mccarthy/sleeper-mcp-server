@@ -51,6 +51,14 @@ sawStore = []; pcache.clear();
 await Promise.all([scope.run(newScope(), () => players("nba")), scope.run(newScope(), () => players("nba"))]);
 check("two requests load independently", playerLoads(sawStore) === 2, sawStore.length);
 
+sawStore = []; pcache.clear();
+await scope.run(newScope(), () => Promise.all([players("nfl"), players("nba"), players("nfl")]));
+check("different sports in one request load separately", playerLoads(sawStore) === 2, sawStore.length);
+
+sawStore = []; pcache.clear(); pcache.set("nhl", { at: Date.now() - 13 * 3600e3, data: { stale: true } });
+const fresh = await scope.run(newScope(), () => players("nhl"));
+check("a stale cached sport reloads", playerLoads(sawStore) === 1 && !fresh.stale, sawStore.length);
+
 sawStore = []; pcache.clear(); failPlayers = true;
 const sf = newScope();
 const failed = await scope.run(sf, () => Promise.allSettled([players("mlb"), players("mlb")]));
