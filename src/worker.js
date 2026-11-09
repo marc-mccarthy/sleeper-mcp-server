@@ -65,8 +65,9 @@ function leaguePositions(L) { // positions a league can start (NFL: drives the p
 const scope = new AsyncLocalStorage();
 const newScope = () => ({ inflight: 0, waiters: [] });
 const MAX_INFLIGHT = 6; // Workers' simultaneous open connections per request
-async function slot(s) { if (s.inflight < MAX_INFLIGHT) { s.inflight++; return; } await new Promise((r) => s.waiters.push(r)); s.inflight++; }
-function release(s) { s.inflight--; const w = s.waiters.shift(); if (w) w(); }
+async function slot(s) { if (s.inflight < MAX_INFLIGHT) { s.inflight++; return; } await new Promise((r) => s.waiters.push(r)); }
+// Hand the slot straight to the next waiter so a new caller cannot take it in between.
+function release(s) { const w = s.waiters.shift(); if (w) w(); else s.inflight--; }
 class UpstreamError extends Error { constructor(msg, status) { super(msg); this.status = status; } }
 async function get(url, ttl, opts) {
 	const s = scope.getStore();
