@@ -90,7 +90,7 @@ async function players(sport = "nfl") {
 	const raw = (await v1("/players/" + sport, 86400)) || {};
 	const out = {};
 	for (const id in raw) { const p = raw[id]; if (!p) continue; const q = {}; for (const k of KEEP) if (p[k] != null) q[k] = p[k]; if (!q.player_id) q.player_id = id; out[id] = q; }
-	pcache.set(sport, { at: Date.now(), data: out });
+	pcache.delete(sport); pcache.set(sport, { at: Date.now(), data: out });
 	while (pcache.size > 3) pcache.delete(pcache.keys().next().value);
 	return out;
 }
@@ -135,7 +135,7 @@ async function rawRows(url, ttl) {
 	const hit = rowCache.get(url); if (hit && Date.now() - hit.at < ttl * 1000) return hit.rows;
 	const r = await get(url, ttl);
 	const rows = Array.isArray(r) ? r.map(compactRow).filter(Boolean) : [];
-	rowCache.set(url, { at: Date.now(), rows }); if (rowCache.size > 24) rowCache.delete(rowCache.keys().next().value);
+	rowCache.delete(url); rowCache.set(url, { at: Date.now(), rows }); if (rowCache.size > 24) rowCache.delete(rowCache.keys().next().value);
 	return rows;
 }
 function scoreStats(stats, ss) {
