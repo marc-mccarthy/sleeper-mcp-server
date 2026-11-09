@@ -1,7 +1,7 @@
 # Sleeper MCP server (unofficial)
 
-[![CI](https://github.com/OWNER/sleeper-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/sleeper-mcp/actions/workflows/ci.yml)
-[![Nightly](https://github.com/OWNER/sleeper-mcp/actions/workflows/nightly.yml/badge.svg)](https://github.com/OWNER/sleeper-mcp/actions/workflows/nightly.yml)
+[![CI](https://github.com/marc-mccarthy/sleeper-mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/marc-mccarthy/sleeper-mcp-server/actions/workflows/ci.yml)
+[![Nightly](https://github.com/marc-mccarthy/sleeper-mcp-server/actions/workflows/nightly.yml/badge.svg)](https://github.com/marc-mccarthy/sleeper-mcp-server/actions/workflows/nightly.yml)
 
 A read-only MCP server that gives any AI assistant Sleeper fantasy data **and real decisions**, all scored with your league's own rules, for every sport Sleeper covers: NFL, NBA, MLB, NHL, WNBA, college football and basketball, LoL esports (LCS/LEC/LCK), CS, golf, MMA, tennis and soccer.
 

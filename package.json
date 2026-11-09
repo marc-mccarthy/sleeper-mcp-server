@@ -1,5 +1,5 @@
 {
-  "name": "sleeper-mcp",
+  "name": "sleeper-mcp-server",
   "version": "3.2.0",
   "description": "Unofficial read-only MCP server for Sleeper fantasy sports (all sports, league-scored decisions)",
   "type": "module",
@@ -19,5 +19,9 @@
     "@modelcontextprotocol/sdk": "1.32.2",
     "ajv": "^8.17.1",
     "wrangler": "^4.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/marc-mccarthy/sleeper-mcp-server"
   }
 }
