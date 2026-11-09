@@ -4,6 +4,7 @@
 // Not affiliated with or endorsed by Sleeper. Data: api.sleeper.app (official, documented) and
 // api.sleeper.com (used by the Sleeper app, undocumented). Every point total is scored with the
 // league's own scoring_settings when a league_id is given.
+import { AsyncLocalStorage } from "node:async_hooks";
 const VERSION = "3.2.0";
 const NAME = "sleeper";
 const MODERN = ["2026-07-28"];
@@ -57,52 +58,61 @@ function leaguePositions(L) { // positions a league can start (NFL: drives the p
 	return [...s];
 }
 
-// ---------- outbound HTTP: edge cache + per-isolate limiter + one retry ----------
-let inflight = 0; const waiters = [];
-const MAX_INFLIGHT = 12;
-async function slot() { if (inflight < MAX_INFLIGHT) { inflight++; return; } await new Promise((r) => waiters.push(r)); inflight++; }
-function release() { inflight--; const w = waiters.shift(); if (w) w(); }
+// ---------- outbound HTTP: edge cache + per-request limiter + one retry ----------
+// Module-level caches hold resolved data only, never promises: Workers cancels a request that awaits
+// a promise settled by another request, and that request then hangs until the runtime kills it.
+// Anything that holds promises (limiter queue, in-flight loads) lives in the per-request scope.
+const scope = new AsyncLocalStorage();
+const newScope = () => ({ inflight: 0, waiters: [], loads: new Map() });
+const MAX_INFLIGHT = 6; // Workers' simultaneous open connections per request
+async function slot(s) { if (s.inflight < MAX_INFLIGHT) { s.inflight++; return; } await new Promise((r) => s.waiters.push(r)); }
+// Hand the slot straight to the next waiter so a new caller cannot take it in between.
+function release(s) { const w = s.waiters.shift(); if (w) w(); else s.inflight--; }
 class UpstreamError extends Error { constructor(msg, status) { super(msg); this.status = status; } }
-async function get(url, ttl, { allowEmpty = true } = {}) {
-	await slot();
-	try {
-		for (let attempt = 0; ; attempt++) {
-			let res;
-			try { res = await fetch(url, { headers: { "User-Agent": "sleeper-mcp/" + VERSION, Accept: "application/json" }, cf: { cacheTtl: ttl, cacheEverything: true } }); }
-			catch (e) { if (attempt < 1) { await sleep(400); continue; } throw new UpstreamError("Could not reach Sleeper (" + short(url) + ")", 0); }
-			if (res.status === 404) return null;
-			if ((res.status === 429 || res.status >= 500) && attempt < 1) { await sleep(res.status === 429 ? 1500 : 500); continue; }
-			if (res.status === 429) throw new UpstreamError("Sleeper is rate-limiting requests right now (HTTP 429). Try again in a minute.", 429);
-			if (!res.ok) throw new UpstreamError("Sleeper " + short(url) + " returned HTTP " + res.status, res.status);
-			const t = await res.text();
-			if (!t) return allowEmpty ? null : [];
-			try { return JSON.parse(t); } catch { throw new UpstreamError("Sleeper " + short(url) + " returned a non-JSON response", res.status); }
-		}
-	} finally { release(); }
+async function get(url, ttl, opts) {
+	const s = scope.getStore();
+	if (!s) return fetchJson(url, ttl, opts);
+	await slot(s);
+	try { return await fetchJson(url, ttl, opts); } finally { release(s); }
+}
+async function fetchJson(url, ttl, { allowEmpty = true } = {}) {
+	for (let attempt = 0; ; attempt++) {
+		let res;
+		try { res = await fetch(url, { headers: { "User-Agent": "sleeper-mcp/" + VERSION, Accept: "application/json" }, cf: { cacheTtl: ttl, cacheEverything: true } }); }
+		catch (e) { if (attempt < 1) { await sleep(400); continue; } throw new UpstreamError("Could not reach Sleeper (" + short(url) + ")", 0); }
+		if (res.status === 404) return null;
+		if ((res.status === 429 || res.status >= 500) && attempt < 1) { await sleep(res.status === 429 ? 1500 : 500); continue; }
+		if (res.status === 429) throw new UpstreamError("Sleeper is rate-limiting requests right now (HTTP 429). Try again in a minute.", 429);
+		if (!res.ok) throw new UpstreamError("Sleeper " + short(url) + " returned HTTP " + res.status, res.status);
+		const t = await res.text();
+		if (!t) return allowEmpty ? null : [];
+		try { return JSON.parse(t); } catch { throw new UpstreamError("Sleeper " + short(url) + " returned a non-JSON response", res.status); }
+	}
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const short = (u) => u.replace(/^https:\/\/[^/]+/, "");
 const v1 = (path, ttl = 30) => get(V1 + path, ttl);
 
-// ---------- players (per sport, compact, single-flight, small LRU) ----------
+// ---------- players (per sport, compact, small LRU, one load per request) ----------
 const KEEP = ["player_id", "full_name", "first_name", "last_name", "position", "fantasy_positions", "team", "status", "active", "injury_status", "injury_body_part", "injury_notes", "injury_start_date", "search_rank", "age", "years_exp", "depth_chart_position", "depth_chart_order", "college", "number", "height", "weight", "birth_date"];
-const pcache = new Map(); // sport -> {at, data, loading}
+const pcache = new Map(); // sport -> {at, data}
 const BIG_SPORTS = ["clubsoccer", "intlsoccer"]; // 19 MB+ maps: never loaded whole
 async function players(sport = "nfl") {
 	if (BIG_SPORTS.includes(sport)) throw new Error("The " + sport + " player list is too large to search here; use get_player with a player_id.");
-	let c = pcache.get(sport);
-	if (c && c.data && Date.now() - c.at < 12 * 3600e3) return c.data;
-	if (c && c.loading) return c.loading;
-	c = c || {}; pcache.set(sport, c);
-	c.loading = (async () => {
-		const raw = (await v1("/players/" + sport, 86400)) || {};
-		const out = {};
-		for (const id in raw) { const p = raw[id]; if (!p) continue; const q = {}; for (const k of KEEP) if (p[k] != null) q[k] = p[k]; if (!q.player_id) q.player_id = id; out[id] = q; }
-		c.data = out; c.at = Date.now(); c.loading = null;
-		while (pcache.size > 3) pcache.delete(pcache.keys().next().value);
-		return out;
-	})().catch((e) => { c.loading = null; throw e; });
-	return c.loading;
+	const c = pcache.get(sport);
+	if (c && Date.now() - c.at < 12 * 3600e3) return c.data;
+	const s = scope.getStore();
+	if (!s) return loadPlayers(sport);
+	if (!s.loads.has(sport)) s.loads.set(sport, loadPlayers(sport).finally(() => s.loads.delete(sport)));
+	return s.loads.get(sport);
+}
+async function loadPlayers(sport) {
+	const raw = (await v1("/players/" + sport, 86400)) || {};
+	const out = {};
+	for (const id in raw) { const p = raw[id]; if (!p) continue; const q = {}; for (const k of KEEP) if (p[k] != null) q[k] = p[k]; if (!q.player_id) q.player_id = id; out[id] = q; }
+	pcache.delete(sport); pcache.set(sport, { at: Date.now(), data: out });
+	while (pcache.size > 3) pcache.delete(pcache.keys().next().value);
+	return out;
 }
 function nameOf(p) { return p.full_name || [p.first_name, p.last_name].filter(Boolean).join(" ") || null; }
 function headshots(sport, p) {
@@ -142,11 +152,11 @@ function compactRow(r) { // drop the bulky nested player/metadata objects; keep 
 	return { player_id: r.player_id, stats: r.stats || null, opponent: r.opponent || null, team: r.team || null, week: r.week ?? null, date: r.date || null, season: r.season || null, game_id: r.game_id || null, player: { injury_status: pl.injury_status ?? null, first_name: pl.first_name, last_name: pl.last_name, position: pl.position, fantasy_positions: pl.fantasy_positions } };
 }
 async function rawRows(url, ttl) {
-	const hit = rowCache.get(url); if (hit && Date.now() - hit.at < ttl * 1000) return hit.p;
-	const p = get(url, ttl).then((r) => (Array.isArray(r) ? r.map(compactRow).filter(Boolean) : []));
-	rowCache.set(url, { at: Date.now(), p }); if (rowCache.size > 24) rowCache.delete(rowCache.keys().next().value);
-	p.catch(() => rowCache.delete(url));
-	return p;
+	const hit = rowCache.get(url); if (hit && Date.now() - hit.at < ttl * 1000) return hit.rows;
+	const r = await get(url, ttl);
+	const rows = Array.isArray(r) ? r.map(compactRow).filter(Boolean) : [];
+	rowCache.delete(url); rowCache.set(url, { at: Date.now(), rows }); if (rowCache.size > 24) rowCache.delete(rowCache.keys().next().value);
+	return rows;
 }
 function scoreStats(stats, ss) {
 	if (!stats) return null;
@@ -1115,8 +1125,8 @@ function originOk(o) {
 }
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Accept, Authorization, MCP-Protocol-Version, Mcp-Method, Mcp-Name, Mcp-Session-Id, Last-Event-ID", "Access-Control-Expose-Headers": "MCP-Protocol-Version" };
 const J = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", ...CORS } });
-export default {
-	async fetch(request) {
+const app = {
+	async serve(request) {
 		const url = new URL(request.url);
 		if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
 		if (url.pathname === "/" || url.pathname === "/health") return J({ name: NAME, version: VERSION, endpoint: "/mcp", protocol_versions: SUPPORTED, tools: TOOL_ORDER, unofficial: true, source: "https://docs.sleeper.com" });
@@ -1137,3 +1147,4 @@ export default {
 		return J(out, status);
 	},
 };
+export default { fetch: (request) => scope.run(newScope(), () => app.serve(request)) };

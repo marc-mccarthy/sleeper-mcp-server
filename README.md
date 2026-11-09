@@ -7,7 +7,7 @@ A read-only MCP server that gives any AI assistant Sleeper fantasy data **and re
 
 > Unofficial. Not affiliated with or endorsed by Sleeper. Uses Sleeper's public read-only API. It never asks for a login.
 
-**Endpoint:** `https://sleeper-mcp.theory-of-mars.workers.dev/mcp` (Streamable HTTP, no auth)
+**Endpoint:** `https://sleeper-mcp-server.theory-of-mars.workers.dev/mcp` (Streamable HTTP, no auth)
 
 ## Decisions (computed on the server, same answer every time)
 
@@ -29,9 +29,9 @@ It cannot set lineups, make claims or trades, or read chat. Sleeper has no publi
 | Client | How |
 |---|---|
 | Claude (web/desktop) | Settings → Connectors → Add custom connector → paste the endpoint URL |
-| Claude Code | `claude mcp add --transport http sleeper https://sleeper-mcp.theory-of-mars.workers.dev/mcp` |
+| Claude Code | `claude mcp add --transport http sleeper https://sleeper-mcp-server.theory-of-mars.workers.dev/mcp` |
 | ChatGPT | Settings → Connectors → Create → paste the endpoint URL (no auth) |
-| Cursor / VS Code | `{"mcpServers": {"sleeper": {"url": "https://sleeper-mcp.theory-of-mars.workers.dev/mcp"}}}` |
+| Cursor / VS Code | `{"mcpServers": {"sleeper": {"url": "https://sleeper-mcp-server.theory-of-mars.workers.dev/mcp"}}}` |
 
 Try: *"My Sleeper username is X. Do my weekly checkup."*
 
@@ -46,7 +46,7 @@ Every push runs the full suite. Every night, production and all 42 upstream endp
 - Mutation testing: every injected bug is caught
 - Model evals: questions answered by agents using only these tools, graded against raw Sleeper data
 
-See [docs/TEST_REPORT.md](docs/TEST_REPORT.md), [docs/coverage.csv](docs/coverage.csv) (every endpoint → tool → test), and [docs/CONSTRAINTS.md](docs/CONSTRAINTS.md).
+See [docs/coverage.csv](docs/coverage.csv) (every endpoint → tool → test) and [docs/CONSTRAINTS.md](docs/CONSTRAINTS.md).
 
 ## Develop
 
@@ -54,7 +54,8 @@ See [docs/TEST_REPORT.md](docs/TEST_REPORT.md), [docs/coverage.csv](docs/coverag
 npm ci && pip install numpy scipy
 npm test                      # runs against live Sleeper data, locally
 npx wrangler dev              # local server at http://localhost:8787/mcp
-npx wrangler deploy           # or push to main (CI deploys)
+cp .env.example .env          # fill from 1Password item "Sleeper MCP Server"
+npm run deploy                # or push to main (CI deploys)
 ```
 
 MIT licensed. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).

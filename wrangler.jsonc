@@ -1,19 +1,20 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
 
-  // Worker name. It is also the address: https://<name>.<your-subdomain>.workers.dev
+  // Default worker name for wrangler dev. npm run deploy uses WORKER_NAME from .env (scripts/deploy.mjs).
   // Renaming it creates a NEW worker at a new address; the old one keeps running until you delete it.
-  "name": "sleeper-mcp",
+  "name": "sleeper-mcp-server",
   "main": "src/worker.js",
   "compatibility_date": "2026-10-01",
+  // AsyncLocalStorage (node:async_hooks) for the per-request fetch limiter in src/worker.js.
+  "compatibility_flags": ["nodejs_als"],
 
-  // Serve on the free workers.dev address. Set to false if you only want the custom domain below.
+  // Serve on the free workers.dev address. Set to false if you only want CUSTOM_DOMAIN.
   "workers_dev": true,
 
-  // Your own address instead of (or as well as) workers.dev. The domain must be on your Cloudflare account.
-  // "routes": [{ "pattern": "sleeper-mcp.mccorlabs.com", "custom_domain": true }],
+  // Custom domain: set CUSTOM_DOMAIN in .env; scripts/deploy.mjs passes it as --domain.
 
-  // Logs in the Cloudflare dashboard (Workers → sleeper-mcp → Logs). No user data is logged.
+  // Logs in the Cloudflare dashboard (Workers → sleeper-mcp-server → Logs). No user data is logged.
   "observability": { "enabled": true, "head_sampling_rate": 1 },
 
   // Workers Paid plan only: raise the CPU limit per request (stops the occasional 1102 errors).

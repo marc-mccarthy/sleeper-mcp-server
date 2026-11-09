@@ -19,6 +19,8 @@ jobs:
         run: node test/invariants.mjs
       - name: Output schemas
         run: node test/schema_check.mjs
+      - name: Per-request fetch limiter
+        run: node test/scope.mjs
       - name: Advice tools (exact optimality, legality)
         run: node test/advice.mjs
       - name: Scoring parity vs Sleeper
@@ -32,11 +34,16 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci
-      - name: Deploy to Cloudflare Workers
-        run: npx wrangler deploy
+      - name: Load deploy config from 1Password
+        uses: 1password/load-secrets-action@v2
+        with: { export-env: true }
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+          CLOUDFLARE_API_TOKEN: op://Sleeper MCP Server/Sleeper MCP Server/CLOUDFLARE_API_TOKEN
+          CLOUDFLARE_ACCOUNT_ID: op://Sleeper MCP Server/Sleeper MCP Server/CLOUDFLARE_ACCOUNT_ID
+          WORKER_NAME: op://Sleeper MCP Server/Sleeper MCP Server/WORKER_NAME
+          MCP_URL: op://Sleeper MCP Server/Sleeper MCP Server/MCP_URL
+      - name: Deploy to Cloudflare Workers
+        run: npm run deploy
       - name: Smoke test production
         run: sleep 15 && node test/protocol.mjs && node test/smoke.mjs
-        env: { MCP_URL: "https://sleeper-mcp.theory-of-mars.workers.dev/mcp" }

@@ -6,3 +6,8 @@ evals/log_*.jsonl
 evals/answers*.json
 dist/
 .DS_Store
+.env
+.env.*
+!.env.example
+.dev.vars*
+archive/
