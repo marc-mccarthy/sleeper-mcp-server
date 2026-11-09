@@ -4,7 +4,7 @@
   python3 mcp.py call TOOL '{"arg":1}'     -> tool result (structuredContent JSON)
 Every call is logged to log_$EVAL_AGENT.jsonl."""
 import json,sys,urllib.request,os,time
-URL=os.environ.get("MCP_URL","https://sleeper-mcp.theory-of-mars.workers.dev/mcp")
+URL=os.environ.get("MCP_URL","https://sleeper-mcp-server.theory-of-mars.workers.dev/mcp")
 def rpc(method,params):
     body={"jsonrpc":"2.0","id":1,"method":method,"params":{**params,"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}}}}
     h={"Content-Type":"application/json","Accept":"application/json, text/event-stream","User-Agent":"Mozilla/5.0","MCP-Protocol-Version":"2026-07-28","Mcp-Method":method}

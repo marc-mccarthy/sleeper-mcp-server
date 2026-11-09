@@ -6,7 +6,7 @@ permissions: { issues: write, contents: read }
 jobs:
   live:
     runs-on: ubuntu-latest
-    env: { MCP_URL: "https://sleeper-mcp.theory-of-mars.workers.dev/mcp" }
+    env: { MCP_URL: "https://sleeper-mcp-server.theory-of-mars.workers.dev/mcp" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
