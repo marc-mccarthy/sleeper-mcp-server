@@ -2,6 +2,10 @@ name: CI
 on:
   push: { branches: [main] }
   pull_request:
+# One run per ref at a time, so pushes to main test and deploy in push order.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -28,7 +32,6 @@ jobs:
   deploy:
     needs: test
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    concurrency: { group: deploy-production, cancel-in-progress: false }
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
