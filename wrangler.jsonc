@@ -17,8 +17,8 @@
   // Logs in the Cloudflare dashboard (Workers → sleeper-mcp-server → Logs). No user data is logged.
   "observability": { "enabled": true, "head_sampling_rate": 1 },
 
-  // Workers Paid plan only: raise the CPU limit per request (stops the occasional 1102 errors).
-  // "limits": { "cpu_ms": 30000 },
+  // Workers Paid plan: the Free plan's 10 ms CPU limit caused 1102 errors on the advice tools.
+  "limits": { "cpu_ms": 30000 },
 
   // No bindings, vars or secrets: the server stores nothing and calls only Sleeper's public API.
 }
