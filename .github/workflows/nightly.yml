@@ -29,4 +29,4 @@ jobs:
           script: |
             await github.rest.issues.create({ owner: context.repo.owner, repo: context.repo.repo,
               title: `Nightly check failed ${new Date().toISOString().slice(0,10)}`,
-              body: `See ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}. Sleeper may have changed an endpoint (drift) or production is down.` });
+              body: `See ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}. Sleeper may have changed an endpoint (drift), production is down, or loading MCP_URL from 1Password failed.` });
