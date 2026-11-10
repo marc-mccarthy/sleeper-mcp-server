@@ -7,9 +7,9 @@ if (!WORKER_NAME) {
 }
 const args = ["wrangler", "deploy", "--name", WORKER_NAME];
 if (CUSTOM_DOMAIN) args.push("--domain", CUSTOM_DOMAIN);
-const r = spawnSync("npx", args, { stdio: "inherit" });
+const r = spawnSync("pnpm", ["exec", ...args], { stdio: "inherit" });
 if (r.error) {
-  console.error(`deploy: could not run npx wrangler: ${r.error.message}`);
+  console.error(`deploy: could not run pnpm exec wrangler: ${r.error.message}`);
   process.exit(1);
 }
 if (r.signal) console.error(`deploy: wrangler was killed by ${r.signal}`);

@@ -12,11 +12,12 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 22 }
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with: { python-version: "3.12" }
-      - run: npm ci
+      - run: pnpm install --frozen-lockfile
       - run: pip install numpy scipy
       - name: Protocol conformance
         run: node test/protocol.mjs
@@ -37,9 +38,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version: 22 }
-      - run: npm ci
+      - run: pnpm install --frozen-lockfile
       - name: Load deploy config from 1Password
         uses: 1password/load-secrets-action@581a835fb51b8e7ec56b71cf2ffddd7e68bb25e0 # v2.0.0
         with: { export-env: true }
@@ -52,6 +54,6 @@ jobs:
       - name: Require MCP_URL so the smoke test hits production
         run: test -n "$MCP_URL" || { echo "MCP_URL is empty in 1Password" >&2; exit 1; }
       - name: Deploy to Cloudflare Workers
-        run: npm run deploy
+        run: pnpm worker:deploy
       - name: Smoke test production
         run: sleep 15 && node test/protocol.mjs && node test/smoke.mjs
