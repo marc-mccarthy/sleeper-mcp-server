@@ -2,13 +2,14 @@ name: CI
 on:
   push: { branches: [main] }
   pull_request:
-# One run per ref at a time, so pushes to main test and deploy in push order.
+# One run per ref at a time: main runs in order and the newest push always deploys (queued middle pushes may be skipped).
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
@@ -33,6 +34,7 @@ jobs:
     needs: test
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
@@ -47,6 +49,8 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: op://Sleeper MCP Server/Sleeper MCP Server/CLOUDFLARE_ACCOUNT_ID
           WORKER_NAME: op://Sleeper MCP Server/Sleeper MCP Server/WORKER_NAME
           MCP_URL: op://Sleeper MCP Server/Sleeper MCP Server/MCP_URL
+      - name: Require MCP_URL so the smoke test hits production
+        run: test -n "$MCP_URL" || { echo "MCP_URL is empty in 1Password" >&2; exit 1; }
       - name: Deploy to Cloudflare Workers
         run: npm run deploy
       - name: Smoke test production
