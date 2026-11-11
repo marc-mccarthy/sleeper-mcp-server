@@ -5,7 +5,7 @@
   "type": "module",
   "private": true,
   "license": "MIT",
-  "engines": { "node": ">=22.9" },
+  "engines": { "node": ">=26.13.0" },
   "packageManager": "pnpm@12.16.1",
   "scripts": {
     "test": "node test/protocol.mjs && node test/scope.mjs && node test/invariants.mjs && node test/schema_check.mjs && node test/advice.mjs && node test/smoke.mjs",
