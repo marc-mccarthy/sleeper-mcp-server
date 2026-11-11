@@ -1,12 +1,17 @@
 import { spawnSync } from "child_process";
 
-const { WORKER_NAME, CUSTOM_DOMAIN } = process.env;
-if (!WORKER_NAME) {
-  console.error("deploy: WORKER_NAME is not set (copy .env.example to .env and fill it in)");
+const env = process.env;
+const KEYS = ["CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN", "WORKER_NAME", "CUSTOM_DOMAIN"];
+if (KEYS.some((k) => env[k]?.startsWith("op://"))) {
+  console.error("deploy: unresolved op:// reference; run through `op run --env-file=app.env` (pnpm worker:deploy)");
   process.exit(1);
 }
-const args = ["wrangler", "deploy", "--name", WORKER_NAME];
-if (CUSTOM_DOMAIN) args.push("--domain", CUSTOM_DOMAIN);
+if (!env.WORKER_NAME) {
+  console.error('deploy: WORKER_NAME is empty in the 1Password item "Sleeper MCP Server"');
+  process.exit(1);
+}
+const args = ["wrangler", "deploy", "--name", env.WORKER_NAME];
+if (env.CUSTOM_DOMAIN) args.push("--domain", env.CUSTOM_DOMAIN);
 const r = spawnSync("pnpm", ["exec", ...args], { stdio: "inherit" });
 if (r.error) {
   console.error(`deploy: could not run pnpm exec wrangler: ${r.error.message}`);

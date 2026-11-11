@@ -54,7 +54,6 @@ See [docs/coverage.csv](docs/coverage.csv) (every endpoint → tool → test) an
 pnpm install --frozen-lockfile && pip install numpy scipy
 pnpm test                     # runs against live Sleeper data, locally
 pnpm dev                      # local server at http://localhost:8787/mcp
-cp .env.example .env          # fill from 1Password item "Sleeper MCP Server"
 pnpm --dir ~/repos/sleeper-mcp-server worker:deploy   # or push to main (CI deploys)
 ```
 

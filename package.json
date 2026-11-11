@@ -10,12 +10,12 @@
   "scripts": {
     "test": "node test/protocol.mjs && node test/scope.mjs && node test/invariants.mjs && node test/schema_check.mjs && node test/advice.mjs && node test/smoke.mjs",
     "test:parity": "node test/parity.mjs 1389752965882998784 1355020740948168704 && node test/parity_nba2.mjs 1404691740555841536",
-    "test:live": "node --env-file=.env -e \"if (!process.env.MCP_URL) { console.error('test:live: MCP_URL is not set in .env'); process.exit(1) } require('child_process').execSync('pnpm test', { stdio: 'inherit' })\"",
+    "test:live": "op run --env-file=app.env -- pnpm test",
     "test:mutation": "python3 test/mutate.py && python3 test/mutate_advice.py",
     "drift": "python3 test/drift.py",
     "docs": "node scripts/gen_tools.mjs",
     "dev": "wrangler dev",
-    "worker:deploy": "node --env-file-if-exists=.env scripts/deploy.mjs"
+    "worker:deploy": "op run --env-file=app.env -- node scripts/deploy.mjs"
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",

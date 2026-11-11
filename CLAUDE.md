@@ -13,5 +13,6 @@ pnpm dev                                              # wrangler dev on :8787/mc
 pnpm --dir ~/repos/sleeper-mcp-server worker:deploy   # deploy; agents may run it
 ```
 
-Deploy settings come from `.env` (copy `.env.example`; values in the 1Password item "Sleeper MCP
-Server"). Pushing to `main` also deploys through CI with the same script.
+Deploy settings live in the 1Password item "Sleeper MCP Server"; `app.env` (committed) holds only
+`op://` refs to it, resolved by `op run`. Pushing to `main` also deploys through CI with the same
+`app.env`.
