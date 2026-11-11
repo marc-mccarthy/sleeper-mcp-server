@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
 
-  // Default worker name for wrangler dev. npm run deploy uses WORKER_NAME from .env (scripts/deploy.mjs).
+  // Default worker name for wrangler dev. pnpm worker:deploy uses WORKER_NAME from app.env (scripts/deploy.mjs).
   // Renaming it creates a NEW worker at a new address; the old one keeps running until you delete it.
   "name": "sleeper-mcp-server",
   "main": "src/worker.js",
@@ -12,7 +12,7 @@
   // Serve on the free workers.dev address. Set to false if you only want CUSTOM_DOMAIN.
   "workers_dev": true,
 
-  // Custom domain: set CUSTOM_DOMAIN in .env; scripts/deploy.mjs passes it as --domain.
+  // Custom domain: add CUSTOM_DOMAIN to the 1Password item and app.env; scripts/deploy.mjs passes it as --domain.
 
   // Logs in the Cloudflare dashboard (Workers → sleeper-mcp-server → Logs). No user data is logged.
   "observability": { "enabled": true, "head_sampling_rate": 1 },

@@ -51,11 +51,10 @@ See [docs/coverage.csv](docs/coverage.csv) (every endpoint → tool → test) an
 ## Develop
 
 ```bash
-npm ci && pip install numpy scipy
-npm test                      # runs against live Sleeper data, locally
-npx wrangler dev              # local server at http://localhost:8787/mcp
-cp .env.example .env          # fill from 1Password item "Sleeper MCP Server"
-npm run deploy                # or push to main (CI deploys)
+pnpm install --frozen-lockfile && pip install numpy scipy
+pnpm test                     # runs against live Sleeper data, locally
+pnpm dev                      # local server at http://localhost:8787/mcp
+pnpm worker:deploy            # op run over app.env (1Password); or push to main (CI deploys)
 ```
 
 MIT licensed. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
