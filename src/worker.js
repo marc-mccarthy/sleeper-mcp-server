@@ -155,8 +155,23 @@ async function rawRows(url, ttl) {
 	const hit = rowCache.get(url); if (hit && Date.now() - hit.at < ttl * 1000) return hit.rows;
 	const r = await get(url, ttl);
 	const rows = Array.isArray(r) ? r.map(compactRow).filter(Boolean) : [];
+	if (url.includes("/projections/nfl/")) for (const x of rows) x.stats = fixFirstDowns(x.stats, x.player.position);
 	rowCache.delete(url); rowCache.set(url, { at: Date.now(), rows }); if (rowCache.size > 24) rowCache.delete(rowCache.keys().next().value);
 	return rows;
+}
+// Sleeper projects NFL first downs as exactly yards/10; actual 2023-25 Sleeper stats run about half that, per position.
+const FD_PER_YD = { pass_fd: ["pass_yd", { _: 0.0414 }], rush_fd: ["rush_yd", { QB: 0.0729, RB: 0.0483, WR: 0.0706, _: 0.0533 }], rec_fd: ["rec_yd", { RB: 0.0495, WR: 0.0437, TE: 0.0484, _: 0.0455 }] };
+const FD_BONUS = { QB: "bonus_fd_qb", RB: "bonus_fd_rb", WR: "bonus_fd_wr", TE: "bonus_fd_te" };
+function fixFirstDowns(stats, pos) {
+	if (!stats) return stats;
+	const out = { ...stats };
+	for (const [fd, [yd, rate]] of Object.entries(FD_PER_YD)) {
+		const y = stats[yd], f = stats[fd];
+		if (typeof y === "number" && typeof f === "number" && Math.abs(f - y / 10) <= 0.011) out[fd] = Math.round(y * (rate[pos] ?? rate._) * 1000) / 1000;
+	}
+	const n = (out.rec_fd || 0) + (out.rush_fd || 0) + (out.pass_fd || 0);
+	if (FD_BONUS[pos] && out[FD_BONUS[pos]] == null && n) out[FD_BONUS[pos]] = Math.round(n * 1000) / 1000;
+	return out;
 }
 function scoreStats(stats, ss) {
 	if (!stats) return null;
@@ -494,7 +509,7 @@ const tools = {
 		},
 	},
 	get_projections: {
-		title: "Projections", description: "Projected stat lines and fantasy points for a week (or the whole season), any sport with projections (nfl, nba). Scored with a league's scoring_settings when league_id is given, else a preset. Filter by position or player ids.",
+		title: "Projections", description: "Projected stat lines and fantasy points for a week (or the whole season), any sport with projections (nfl, nba). Scored with a league's scoring_settings when league_id is given, else a preset. NFL first downs are re-estimated from yards at measured per-position rates, since Sleeper projects them as yards/10. Filter by position or player ids.",
 		props: { sport: SPORT, league_id: LID, preset: S("string", { enum: ["half_ppr", "ppr", "std"], description: "NFL preset when no league_id (default half_ppr)." }), season: SEASON, week: WEEK, whole_season: S("boolean", { default: false }), season_type: SEASON_TYPE, position: POS,  player_ids: S("array", { items: { type: "string" }, maxItems: 100 }), limit: LIMIT(500, 50), offset: S("integer", { minimum: 0, maximum: 20000, default: 0, description: "Skip this many rows (paging; see next_offset)." }), include_stats: S("boolean", { default: false }) }, required: [], out: O({ sport: { type: "string" }, season: { type: "string" }, week: NUL("integer"), scoring_format: { type: "string" }, players: A(PLAYER_OUT) }), ttl: 300,
 		run: (a) => statTable("proj", a),
 	},
@@ -514,10 +529,12 @@ const tools = {
 			const base = kind === "projections" ? "projections" : "stats";
 			const m = (await get(`${COM}/${base}/${sport}/player/${encodeURIComponent(player_id)}?season_type=${season_type}&season=${s}&grouping=week`, 600)) || {};
 			const obj = m && typeof m === "object" && !Array.isArray(m) ? m : {};
+			const fdPos = kind === "projections" && sport === "nfl" ? ((await players(sport).catch(() => ({})))[player_id] || {}).position : null;
 			const nums = Object.keys(obj).map(Number).filter((n) => n > 0); const maxW = nums.length ? Math.max(...nums) : 0;
 			const weeks = [];
 			for (let w = 1; w <= maxW; w++) {
 				const r = obj[String(w)];
+				if (r && fdPos !== null) r.stats = fixFirstDowns(r.stats, fdPos);
 				if (!r || !r.stats) { weeks.push({ week: w, played: false, points: null, note: "no game this week (bye) or no data" }); continue; }
 				const played = kind === "projections" ? true : !!(r.stats.gp || r.stats.gms_active && Object.keys(r.stats).some((k) => !/^(gms_active|pos_rank_|gp)/.test(k)));
 				const pts = ss ? scoreStats(r.stats, ss) : presetPts(r.stats, preset, sport);

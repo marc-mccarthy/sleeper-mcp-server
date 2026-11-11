@@ -27,6 +27,8 @@ jobs:
         run: node test/schema_check.mjs
       - name: Per-request fetch limiter
         run: node test/scope.mjs
+      - name: NFL projected first downs
+        run: node test/first_downs.mjs
       - name: Advice tools (exact optimality, legality)
         run: node test/advice.mjs
       - name: Scoring parity vs Sleeper

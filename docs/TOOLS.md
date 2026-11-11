@@ -280,7 +280,7 @@ Returns (top-level): `league_id`, `winners`, `losers`. Upstream: E08, E09.
 
 ### `get_projections` — Projections
 
-Projected stat lines and fantasy points for a week (or the whole season), any sport with projections (nfl, nba). Scored with a league's scoring_settings when league_id is given, else a preset. Filter by position or player ids.
+Projected stat lines and fantasy points for a week (or the whole season), any sport with projections (nfl, nba). Scored with a league's scoring_settings when league_id is given, else a preset. NFL first downs are re-estimated from yards at measured per-position rates, since Sleeper projects them as yards/10. Filter by position or player ids.
 
 | Argument | Type | Required | Notes |
 |---|---|---|---|
