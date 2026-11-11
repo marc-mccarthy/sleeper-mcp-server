@@ -529,7 +529,7 @@ const tools = {
 			const base = kind === "projections" ? "projections" : "stats";
 			const m = (await get(`${COM}/${base}/${sport}/player/${encodeURIComponent(player_id)}?season_type=${season_type}&season=${s}&grouping=week`, 600)) || {};
 			const obj = m && typeof m === "object" && !Array.isArray(m) ? m : {};
-			const fdPos = kind === "projections" && sport === "nfl" ? ((await players(sport))[player_id] || {}).position : null;
+			const fdPos = kind === "projections" && sport === "nfl" ? ((await players(sport).catch(() => ({})))[player_id] || {}).position : null;
 			const nums = Object.keys(obj).map(Number).filter((n) => n > 0); const maxW = nums.length ? Math.max(...nums) : 0;
 			const weeks = [];
 			for (let w = 1; w <= maxW; w++) {
