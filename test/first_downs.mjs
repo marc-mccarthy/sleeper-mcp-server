@@ -51,7 +51,11 @@ const left = live.filter((r) => ["rec", "rush", "pass"].some((k) => r.stats[k + 
 check(`live ${state.season} week ${week}: no projection row keeps yards/10 first downs (${live.length} rows)`, live.length > 50 && left.length === 0, left.slice(0, 3));
 const tot = {}; for (const r of live) for (const k of ["rec", "rush", "pass"]) { const y = r.stats[k + "_yd"], f = r.stats[k + "_fd"]; if (typeof y === "number" && typeof f === "number" && y > 0) { const t = (tot[k] ||= { y: 0, f: 0 }); t.y += y; t.f += f; } }
 for (const k of ["rec", "rush", "pass"]) if (tot[k]) { const r = tot[k].f / tot[k].y; check(`live ${k} first downs per yard ${r.toFixed(4)} is a real rate, not 0.1`, r > 0.035 && r < 0.08, tot[k]); }
-check("rate table covers rec, rush and pass", ["rec_fd", "rush_fd", "pass_fd"].every((k) => FD_PER_YD[k]), FD_PER_YD);
+const { call } = await import("./local.mjs");
+const hist = (await call("get_player_history", { player_id: "9221", kind: "projections", season: String(state.season) })).structuredContent;
+const hw = (hist.weeks || []).filter((w) => w.stats && w.stats.rush_yd >= 10);
+check(`get_player_history projections fix first downs (${hw.length} weeks)`, hw.length > 3 && hw.every((w) => Math.abs(w.stats.rush_fd - w.stats.rush_yd / 10) > 0.011 && w.stats.bonus_fd_rb > 0), hw.slice(0, 2).map((w) => w.stats));
+check("rate table covers rec, rush and pass",["rec_fd", "rush_fd", "pass_fd"].every((k) => FD_PER_YD[k]), FD_PER_YD);
 
 console.log(bad ? `first_downs: ${bad} FAILED` : "first_downs: all passed");
 process.exit(bad ? 1 : 0);
