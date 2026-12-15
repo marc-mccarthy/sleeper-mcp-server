@@ -16,3 +16,8 @@ pnpm --dir ~/repos/sleeper-mcp-server worker:deploy   # deploy; agents may run i
 Deploy settings live in the 1Password item "Sleeper MCP Server"; `app.env` (committed) holds only
 `op://` refs to it, resolved by `op run`. Pushing to `main` also deploys through CI with the same
 `app.env`.
+
+The dev copy, Worker `sleeper-mcp-server-dev`, uses the item "Sleeper MCP Server Dev" through
+`app.dev.env` (same keys as `app.env`). `pnpm worker:deploy:dev` deploys it, and so does a push to
+`develop`. Feature PRs target `develop`; `develop` merges to `main` for the live server. The GitHub
+variable `DEV_MCP_URL` is the dev smoke-test address.
