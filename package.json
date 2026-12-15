@@ -15,7 +15,8 @@
     "drift": "python3 test/drift.py",
     "docs": "node scripts/gen_tools.mjs",
     "dev": "wrangler dev",
-    "worker:deploy": "op run --env-file=app.env -- node scripts/deploy.mjs"
+    "worker:deploy": "op run --env-file=app.env -- node scripts/deploy.mjs",
+    "worker:deploy:dev": "op run --env-file=app.dev.env -- node scripts/deploy.mjs"
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",

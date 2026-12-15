@@ -1,6 +1,6 @@
 name: CI
 on:
-  push: { branches: [main] }
+  push: { branches: ["**"] }
   pull_request:
 # One run per ref at a time: main runs in order and the newest push always deploys (queued middle pushes may be skipped).
 concurrency:
@@ -35,15 +35,20 @@ jobs:
         run: node test/parity.mjs 1389752965882998784 1355020740948168704 && node test/parity_nba2.mjs 1404691740555841536
   deploy:
     needs: test
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Every non-main branch shares the one dev Worker, so dev deploys from different branches run one at a time.
+    concurrency:
+      group: deploy-${{ github.ref == 'refs/heads/main' && 'live' || 'dev' }}
+      cancel-in-progress: false
     env:
-      MCP_URL: ${{ vars.MCP_URL }}
+      MCP_URL: ${{ github.ref == 'refs/heads/main' && vars.MCP_URL || vars.DEV_MCP_URL }}
+      ENV_FILE: ${{ github.ref == 'refs/heads/main' && 'app.env' || 'app.dev.env' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - name: Require MCP_URL so the smoke test hits production
-        run: test -n "$MCP_URL" || { echo "MCP_URL repo variable is empty" >&2; exit 1; }
+      - name: Require MCP_URL so the smoke test hits the Worker this run deploys
+        run: test -n "$MCP_URL" || { echo "MCP_URL (main) or DEV_MCP_URL (other branches) repo variable is empty" >&2; exit 1; }
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with: { node-version-file: .node-version }
@@ -52,6 +57,6 @@ jobs:
       - name: Deploy to Cloudflare Workers
         env:
           OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
-        run: op run --env-file=app.env -- env -u OP_SERVICE_ACCOUNT_TOKEN node scripts/deploy.mjs
-      - name: Smoke test production
+        run: op run --env-file="$ENV_FILE" -- env -u OP_SERVICE_ACCOUNT_TOKEN node scripts/deploy.mjs
+      - name: Smoke test the deployed Worker
         run: sleep 15 && node test/protocol.mjs && node test/smoke.mjs
