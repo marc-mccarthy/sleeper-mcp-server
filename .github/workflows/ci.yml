@@ -1,6 +1,6 @@
 name: CI
 on:
-  push: { branches: ["**"] }
+  push: { branches: ["**", "!dependabot/**"] }
   pull_request:
 # One run per ref at a time: main runs in order and the newest push always deploys (queued middle pushes may be skipped).
 concurrency:
