@@ -55,11 +55,11 @@ pnpm install --frozen-lockfile && pip install numpy scipy
 pnpm test                     # runs against live Sleeper data, locally
 pnpm dev                      # local server at http://localhost:8787/mcp
 pnpm worker:deploy            # op run over app.env (1Password); or push to main (CI deploys)
-pnpm worker:deploy:dev        # dev copy, op run over app.dev.env; or push to develop (CI deploys)
+pnpm worker:deploy:dev        # dev copy, op run over app.dev.env; or push any branch but main (CI deploys)
 ```
 
 The dev copy is a separate Worker, `sleeper-mcp-server-dev`, at
-`https://sleeper-mcp-server-dev.theory-of-mars.workers.dev/mcp`. Changes land on `develop` first,
-then `develop` merges to `main` for the live server.
+`https://sleeper-mcp-server-dev.theory-of-mars.workers.dev/mcp`. A push to any branch except
+`main` deploys it; merging to `main` deploys the live server.
 
 MIT licensed. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
