@@ -12,7 +12,7 @@
   // Serve on the free workers.dev address. Set to false if you only want CUSTOM_DOMAIN.
   "workers_dev": true,
 
-  // Custom domain: add CUSTOM_DOMAIN to the 1Password item and app.env; scripts/deploy.mjs passes it as --domain.
+  // sleeper-mcp-server.mccorlabs.com and dev.sleeper-mcp-server.mccorlabs.com are attached once through the Cloudflare API and survive deploys.
 
   // Logs in the Cloudflare dashboard (Workers → sleeper-mcp-server → Logs). No user data is logged.
   "observability": { "enabled": true, "head_sampling_rate": 1 },

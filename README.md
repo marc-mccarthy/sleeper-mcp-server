@@ -7,7 +7,7 @@ A read-only MCP server that gives any AI assistant Sleeper fantasy data **and re
 
 > Unofficial. Not affiliated with or endorsed by Sleeper. Uses Sleeper's public read-only API. It never asks for a login.
 
-**Endpoint:** `https://sleeper-mcp-server.theory-of-mars.workers.dev/mcp` (Streamable HTTP, no auth)
+**Endpoint:** `https://sleeper-mcp-server.mccorlabs.com/mcp` (Streamable HTTP, no auth)
 
 ## Decisions (computed on the server, same answer every time)
 
@@ -29,9 +29,9 @@ It cannot set lineups, make claims or trades, or read chat. Sleeper has no publi
 | Client | How |
 |---|---|
 | Claude (web/desktop) | Settings → Connectors → Add custom connector → paste the endpoint URL |
-| Claude Code | `claude mcp add --transport http sleeper https://sleeper-mcp-server.theory-of-mars.workers.dev/mcp` |
+| Claude Code | `claude mcp add --transport http sleeper https://sleeper-mcp-server.mccorlabs.com/mcp` |
 | ChatGPT | Settings → Connectors → Create → paste the endpoint URL (no auth) |
-| Cursor / VS Code | `{"mcpServers": {"sleeper": {"url": "https://sleeper-mcp-server.theory-of-mars.workers.dev/mcp"}}}` |
+| Cursor / VS Code | `{"mcpServers": {"sleeper": {"url": "https://sleeper-mcp-server.mccorlabs.com/mcp"}}}` |
 
 Try: *"My Sleeper username is X. Do my weekly checkup."*
 
@@ -59,7 +59,7 @@ pnpm worker:deploy:dev        # dev copy, op run over app.dev.env; or push any b
 ```
 
 The dev copy is a separate Worker, `sleeper-mcp-server-dev`, at
-`https://sleeper-mcp-server-dev.theory-of-mars.workers.dev/mcp`. A push to any branch except
+`https://dev.sleeper-mcp-server.mccorlabs.com/mcp`. A push to any branch except
 `main` deploys it; merging to `main` deploys the live server.
 
 MIT licensed. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).

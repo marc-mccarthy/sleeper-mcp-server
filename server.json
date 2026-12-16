@@ -4,11 +4,11 @@
   "title": "Sleeper (unofficial)",
   "description": "Unofficial read-only Sleeper fantasy data for every sport: leagues, rosters, matchups, league-scored projections, free agents, drafts, players, news, scores.",
   "version": "3.2.0",
-  "websiteUrl": "https://sleeper-mcp-server.theory-of-mars.workers.dev/",
+  "websiteUrl": "https://sleeper-mcp-server.mccorlabs.com/",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://sleeper-mcp-server.theory-of-mars.workers.dev/mcp"
+      "url": "https://sleeper-mcp-server.mccorlabs.com/mcp"
     }
   ],
   "repository": {
