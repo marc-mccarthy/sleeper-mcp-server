@@ -9,7 +9,7 @@
   // AsyncLocalStorage (node:async_hooks) for the per-request fetch limiter in src/worker.js.
   "compatibility_flags": ["nodejs_als"],
 
-  // Serve on the free workers.dev address. Set to false if you only want CUSTOM_DOMAIN.
+  // Also serve on the free workers.dev address, beside the mccorlabs.com custom domains.
   "workers_dev": true,
 
   // sleeper-mcp-server.mccorlabs.com and dev.sleeper-mcp-server.mccorlabs.com are attached once through the Cloudflare API and survive deploys.
