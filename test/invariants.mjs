@@ -1,5 +1,5 @@
 import { call } from "./local.mjs";
-import { NO_MATCHUP_NOTES } from "../src/matchup-reason.js";
+import { NO_MATCHUP_NOTES } from "../src/worker.js";
 const L="1389752965882998784", NBA="1404691740555841536"; let f=0; const t=(n,c,i)=>{if(!c){f++;console.log("FAIL",n,JSON.stringify(i??"").slice(0,200));}};
 const ro=(await call("get_rosters",{league_id:L})).structuredContent; const taken=new Set(ro.rosters.flatMap(r=>[...r.starters,...r.bench,...r.reserve,...r.taxi].map(p=>p.id)));
 for (const lg of [L,NBA]) { const fa=(await call("get_free_agents",{league_id:lg,limit:40})).structuredContent.players; const tk=lg===L?taken:new Set((await call("get_rosters",{league_id:NBA})).structuredContent.rosters.flatMap(r=>[...r.starters,...r.bench,...r.reserve,...r.taxi].map(p=>p.id)));

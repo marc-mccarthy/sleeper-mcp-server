@@ -1,4 +1,4 @@
-import { NO_MATCHUP_NOTES, noMatchupReason, playoffRound } from "../src/matchup-reason.js";
+import { NO_MATCHUP_NOTES, noMatchupReason, playoffRound } from "../src/worker.js";
 let f = 0, n = 0; const t = (name, got, want) => { n++; if (got !== want) { f++; console.log("FAIL", name, JSON.stringify({ got, want })); } };
 
 const winners = [
