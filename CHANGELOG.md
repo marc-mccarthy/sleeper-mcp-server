@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+- `get_matchup` says why there is no matchup: `reason` is `not_started`, `season_over`, `not_set` (Sleeper has not paired the week yet, as between playoff rounds), `eliminated`, `missed_playoffs`, `playoff_bye` or `bye`, with a matching `note`.
+- The nightly check accepts any of those reasons for the current week and checks projected totals on week 9.
+
 ## 3.2.0 — 2026-11-08
 - **Decision tools** (deterministic, league-scored):
   - `optimize_lineup`: exact best legal lineup, keeps locked games in place, lists the swaps.

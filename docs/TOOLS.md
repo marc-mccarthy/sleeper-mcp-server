@@ -14,7 +14,7 @@
 | `get_free_agents` | Best players not on any roster in a league (any sport with projections), sorted by league-scored projection for the week.… | E05, E17, E21 |
 | `get_league` | Everything about one league: sport, slots and which positions each slot accepts, full scoring_settings and format,… | E04 |
 | `get_league_users` | Every member of a league: user_id, display name, team name, which roster they own or co-own (roster_id, role), commissioner… | E06 |
-| `get_matchup` | One user's matchup for a week: their lineup and their opponent's, with league-scored projections, projected totals and actual… | E01, E05, E07 |
+| `get_matchup` | One user's matchup for a week: their lineup and their opponent's, with league-scored projections, projected totals and actual… | E01, E05, E07, E08 |
 | `get_matchups` | Every head-to-head matchup in a league for a week: both lineups with league-scored projections, projected totals and actual… | E06, E07, E17, E21 |
 | `get_my_roster` | One user's roster in a league: starters (an empty slot shows as id "0"), bench, IR, taxi, record, FAAB used, with injury… | E01, E05, E06, E17, E21 |
 | `get_player` | One player's full profile by player_id (any sport): team, positions, status, depth chart, bio, external ids, headshot URL, plus… | E17, E31 |
@@ -158,7 +158,7 @@ Returns (top-level): `league_id`, `users`. Upstream: E06.
 
 ### `get_matchup` — My matchup
 
-One user's matchup for a week: their lineup and their opponent's, with league-scored projections, projected totals and actual points.
+One user's matchup for a week: their lineup and their opponent's, with league-scored projections, projected totals and actual points. With no matchup, you and opponent are null and reason says why: not_started, season_over, not_set (Sleeper has not paired the week yet), eliminated, missed_playoffs, playoff_bye or bye.
 
 | Argument | Type | Required | Notes |
 |---|---|---|---|
@@ -166,7 +166,7 @@ One user's matchup for a week: their lineup and their opponent's, with league-sc
 | `league_id` | string | yes | Sleeper league id (from get_user_leagues). |
 | `week` | integer | no | Week / scoring period (default: the sport's current week). NFL weeks are 1-18.; 1–30 |
 
-Returns (top-level): `week`, `you`, `opponent`. Upstream: E01, E05, E07.
+Returns (top-level): `week`, `you`, `opponent`, `reason`, `note`. Upstream: E01, E05, E07, E08.
 
 ### `get_matchups` — Matchups
 

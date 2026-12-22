@@ -5,6 +5,7 @@
 // api.sleeper.com (used by the Sleeper app, undocumented). Every point total is scored with the
 // league's own scoring_settings when a league_id is given.
 import { AsyncLocalStorage } from "node:async_hooks";
+import { NO_MATCHUP_NOTES, noMatchupReason } from "./matchup-reason.js";
 const VERSION = "3.2.0";
 const NAME = "sleeper";
 const MODERN = ["2026-07-28"];
@@ -394,14 +395,20 @@ const tools = {
 		run: async ({ league_id, week }) => matchupsFor(await league(league_id), week),
 	},
 	get_matchup: {
-		title: "My matchup", description: "One user's matchup for a week: their lineup and their opponent's, with league-scored projections, projected totals and actual points.",
-		props: { username: USER, league_id: LID, week: WEEK }, required: ["username", "league_id"], out: O({ week: { type: "integer" }, you: NUL("object"), opponent: NUL("object") }), ttl: 30,
+		title: "My matchup", description: "One user's matchup for a week: their lineup and their opponent's, with league-scored projections, projected totals and actual points. With no matchup, you and opponent are null and reason says why: not_started, season_over, not_set (Sleeper has not paired the week yet), eliminated, missed_playoffs, playoff_bye or bye.",
+		props: { username: USER, league_id: LID, week: WEEK }, required: ["username", "league_id"], out: O({ week: { type: "integer" }, you: NUL("object"), opponent: NUL("object"), reason: { type: "string", enum: Object.keys(NO_MATCHUP_NOTES) }, note: { type: "string" } }, ["week", "you", "opponent"]), ttl: 30,
 		run: async ({ username, league_id, week }) => {
 			const L = await league(league_id); const u = await user(username);
 			const [all, rosters] = await Promise.all([matchupsFor(L, week), v1("/league/" + league_id + "/rosters")]);
 			const r = mine(rosters || [], u.user_id); if (!r) throw new Error(`${u.display_name || username} has no roster in league ${league_id}`);
 			const mm = all.matchups.find((x) => x.sides.some((s) => s.roster_id === r.roster_id));
-			if (!mm) return { league_id, week: all.week, you: null, opponent: null, note: "No matchup this week (bye, playoffs not reached, or the week has not been set)." };
+			if (!mm) {
+				const s = L.settings || {}; const playoffStart = s.playoff_week_start || (L.sport === "nfl" ? 15 : 20);
+				const anyMatchup = all.matchups.length > 0;
+				const winners = anyMatchup && all.week >= playoffStart ? await v1("/league/" + league_id + "/winners_bracket", 300) : null;
+				const reason = noMatchupReason({ status: L.status, week: all.week, startWeek: s.start_week || 1, playoffStart, lastWeek: lastWeekOf(L), roundType: s.playoff_round_type || 0, rosterId: r.roster_id, anyMatchup, winners });
+				return { league_id, week: all.week, you: null, opponent: null, reason, note: NO_MATCHUP_NOTES[reason] };
+			}
 			return { league_id, week: all.week, matchup_id: mm.matchup_id, you: mm.sides.find((s) => s.roster_id === r.roster_id), opponent: mm.sides.find((s) => s.roster_id !== r.roster_id) || null };
 		},
 	},

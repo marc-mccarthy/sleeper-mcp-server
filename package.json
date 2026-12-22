@@ -8,7 +8,7 @@
   "engines": { "node": ">=26.13.0" },
   "packageManager": "pnpm@12.16.1",
   "scripts": {
-    "test": "node test/protocol.mjs && node test/scope.mjs && node test/first_downs.mjs && node test/invariants.mjs && node test/schema_check.mjs && node test/advice.mjs && node test/smoke.mjs",
+    "test": "node test/protocol.mjs && node test/matchup_reasons.mjs && node test/scope.mjs && node test/first_downs.mjs && node test/invariants.mjs && node test/schema_check.mjs && node test/advice.mjs && node test/smoke.mjs",
     "test:parity": "node test/parity.mjs 1389752965882998784 1355020740948168704 && node test/parity_nba2.mjs 1404691740555841536",
     "test:live": "op run --env-file=app.env -- pnpm test",
     "test:mutation": "python3 test/mutate.py && python3 test/mutate_advice.py",

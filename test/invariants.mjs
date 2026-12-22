@@ -1,4 +1,5 @@
 import { call } from "./local.mjs";
+import { NO_MATCHUP_NOTES } from "../src/matchup-reason.js";
 const L="1389752965882998784", NBA="1404691740555841536"; let f=0; const t=(n,c,i)=>{if(!c){f++;console.log("FAIL",n,JSON.stringify(i??"").slice(0,200));}};
 const ro=(await call("get_rosters",{league_id:L})).structuredContent; const taken=new Set(ro.rosters.flatMap(r=>[...r.starters,...r.bench,...r.reserve,...r.taxi].map(p=>p.id)));
 for (const lg of [L,NBA]) { const fa=(await call("get_free_agents",{league_id:lg,limit:40})).structuredContent.players; const tk=lg===L?taken:new Set((await call("get_rosters",{league_id:NBA})).structuredContent.rosters.flatMap(r=>[...r.starters,...r.bench,...r.reserve,...r.taxi].map(p=>p.id)));
@@ -10,6 +11,7 @@ const sch=(await call("get_schedule",{week:9})).structuredContent; t("bye teams"
 const my=(await call("get_my_roster",{username:"BangGoBoom",league_id:L})).structuredContent; const lg=(await call("get_league",{league_id:L})).structuredContent; t("slot names", my.starters.map(p=>p.slot).join()===lg.starting_slots.join(), [my.starters.map(p=>p.slot),lg.starting_slots]);
 const st=(await call("get_sport_state",{})).structuredContent.state; t("default week = current", my.week===st.leg, [my.week, st.leg]);
 const m=(await call("get_matchup",{username:"BangGoBoom",league_id:L,week:9})).structuredContent; t("projected = sum starters", Math.abs(m.you.projected-m.you.starters.reduce((a,p)=>a+(p.proj||0),0))<0.02);
+const cm=(await call("get_matchup",{username:"BangGoBoom",league_id:L})).structuredContent; t("current week: a matchup or a named reason", cm.you ? Math.abs(cm.you.projected-cm.you.starters.reduce((a,p)=>a+(p.proj||0),0))<0.02 : cm.opponent===null && cm.reason in NO_MATCHUP_NOTES && cm.note===NO_MATCHUP_NOTES[cm.reason], cm);
 const tr=(await call("get_trending_players",{league_id:L,limit:10})).structuredContent.players; t("trending FA flag", tr.every(p=>p.free_agent===!taken.has(p.id)), tr);
 const h=(await call("get_player_history",{player_id:"4046",season:"2025"})).structuredContent; t("history total", Math.abs(h.total-h.weeks.reduce((a,w)=>a+(w.points||0),0))<0.02 && h.weeks.length>=15, h.weeks.length);
 const u=(await call("get_user",{username:"BangGoBoom"})).structuredContent; t("no private fields", !("email" in u)&&!("phone" in u)&&!("token" in u), u);
