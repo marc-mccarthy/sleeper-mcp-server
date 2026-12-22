@@ -9,7 +9,7 @@ const k=(await call("get_free_agents",{league_id:L,position:"K",limit:5})).struc
 const sch=(await call("get_schedule",{week:9})).structuredContent; t("bye teams", Array.isArray(sch.teams_on_bye)&&sch.games.length*2+sch.teams_on_bye.length===32, [sch.games.length,sch.teams_on_bye]);
 const my=(await call("get_my_roster",{username:"BangGoBoom",league_id:L})).structuredContent; const lg=(await call("get_league",{league_id:L})).structuredContent; t("slot names", my.starters.map(p=>p.slot).join()===lg.starting_slots.join(), [my.starters.map(p=>p.slot),lg.starting_slots]);
 const st=(await call("get_sport_state",{})).structuredContent.state; t("default week = current", my.week===st.leg, [my.week, st.leg]);
-const m=(await call("get_matchup",{username:"BangGoBoom",league_id:L})).structuredContent; t("projected = sum starters", Math.abs(m.you.projected-m.you.starters.reduce((a,p)=>a+(p.proj||0),0))<0.02);
+const m=(await call("get_matchup",{username:"BangGoBoom",league_id:L,week:9})).structuredContent; t("projected = sum starters", Math.abs(m.you.projected-m.you.starters.reduce((a,p)=>a+(p.proj||0),0))<0.02);
 const tr=(await call("get_trending_players",{league_id:L,limit:10})).structuredContent.players; t("trending FA flag", tr.every(p=>p.free_agent===!taken.has(p.id)), tr);
 const h=(await call("get_player_history",{player_id:"4046",season:"2025"})).structuredContent; t("history total", Math.abs(h.total-h.weeks.reduce((a,w)=>a+(w.points||0),0))<0.02 && h.weeks.length>=15, h.weeks.length);
 const u=(await call("get_user",{username:"BangGoBoom"})).structuredContent; t("no private fields", !("email" in u)&&!("phone" in u)&&!("token" in u), u);
