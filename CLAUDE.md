@@ -18,6 +18,6 @@ Deploy settings live in the 1Password item "Sleeper MCP Server"; `app.env` (comm
 `app.env`.
 
 The dev copy, Worker `sleeper-mcp-server-dev`, uses the item "Sleeper MCP Server Dev" through
-`app.dev.env` (same keys as `app.env`). `pnpm worker:deploy:dev` deploys it, and so does a push to
-any branch except `main`; branches share the one dev Worker. Feature PRs target `main`. The GitHub
+`app.dev.env` (same keys as `app.env`). `pnpm worker:deploy:dev` deploys it, and so does a merge to
+`develop`; a merge to `main` deploys live. A pull request only runs the tests. The GitHub
 variable `DEV_MCP_URL` is the dev smoke-test address.
