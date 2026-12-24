@@ -5,4 +5,4 @@
 3. A new Sleeper endpoint needs a row in `docs/coverage.csv` and an entry in `test/drift.py`.
 4. Run `pnpm test` (local, against live Sleeper data). All tests must pass.
 5. `node scripts/gen_tools.mjs` regenerates `docs/TOOLS.md`.
-6. Pushing to `main` runs CI and deploys with Wrangler. CI deploys with `op run --env-file=app.prod.env`, reading the Cloudflare token, account ID and worker name from the 1Password item "Sleeper MCP Server Prod" through the repo secret `OP_SERVICE_ACCOUNT_TOKEN`. The smoke test and the nightly check read `MCP_URL` from the repo variable of the same name.
+6. A pull request runs the tests. A merge to `develop` deploys the dev copy and a merge to `main` deploys production, with Wrangler. The production deploy runs with `op run --env-file=app.prod.env`, reading the Cloudflare token, account ID and worker name from the 1Password item "Sleeper MCP Server Prod" through the repo secret `OP_SERVICE_ACCOUNT_TOKEN`. The smoke test and the nightly check read `MCP_URL` from the repo variable of the same name.
