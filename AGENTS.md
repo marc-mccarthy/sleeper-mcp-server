@@ -11,7 +11,7 @@ node test/protocol.mjs # one test file; the same for any .mjs file in test/
 pnpm test:parity       # scoring parity against Sleeper's own numbers
 pnpm test:mutate       # mutation tests (python3 test/mutate.py and test/mutate_advice.py)
 pnpm test:live         # the suite against the production Worker, through op run
-pnpm docs              # regenerate docs/TOOLS.md
+pnpm run docs          # regenerate docs/TOOLS.md (`pnpm docs` is pnpm's own command)
 pnpm deploy:local      # wrangler dev on :8787/mcp
 pnpm deploy:dev        # deploy the dev copy
 pnpm deploy:prod       # deploy production
