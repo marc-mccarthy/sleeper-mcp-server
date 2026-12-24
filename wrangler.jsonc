@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
 
-  // Default worker name for wrangler dev. pnpm worker:deploy uses WORKER_NAME from app.env (scripts/deploy.mjs).
+  // Default worker name for wrangler dev. pnpm deploy:prod uses WORKER_NAME from app.prod.env (scripts/deploy.mjs).
   // Renaming it creates a NEW worker at a new address; the old one keeps running until you delete it.
   "name": "sleeper-mcp-server",
   "main": "src/worker.js",

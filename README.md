@@ -1,7 +1,6 @@
 # Sleeper MCP server (unofficial)
 
 [![CI](https://github.com/marc-mccarthy/sleeper-mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/marc-mccarthy/sleeper-mcp-server/actions/workflows/ci.yml)
-[![Nightly](https://github.com/marc-mccarthy/sleeper-mcp-server/actions/workflows/nightly.yml/badge.svg)](https://github.com/marc-mccarthy/sleeper-mcp-server/actions/workflows/nightly.yml)
 
 A read-only MCP server that gives any AI assistant Sleeper fantasy data **and real decisions**, all scored with your league's own rules, for every sport Sleeper covers: NFL, NBA, MLB, NHL, WNBA, college football and basketball, LoL esports (LCS/LEC/LCK), CS, golf, MMA, tennis and soccer.
 
@@ -37,7 +36,7 @@ Try: *"My Sleeper username is X. Do my weekly checkup."*
 
 ## How it's checked
 
-Every push runs the full suite. Every night, production and all 42 upstream endpoints are re-checked, and an issue is opened if anything breaks.
+Every pull request runs the full suite. Every night, production and all 42 upstream endpoints are re-checked, and an issue is opened if anything breaks.
 
 - Points match Sleeper's own numbers exactly (thousands of NFL starters across 8 leagues; every NBA player-week)
 - Lineups are exactly optimal (independent `scipy` assignment solver)
@@ -53,13 +52,14 @@ See [docs/coverage.csv](docs/coverage.csv) (every endpoint → tool → test) an
 ```bash
 pnpm install --frozen-lockfile && pip install numpy scipy
 pnpm test                     # runs against live Sleeper data, locally
-pnpm dev                      # local server at http://localhost:8787/mcp
-pnpm worker:deploy            # op run over app.env (1Password); or push to main (CI deploys)
-pnpm worker:deploy:dev        # dev copy, op run over app.dev.env; or push any branch but main (CI deploys)
+pnpm deploy:local                      # local server at http://localhost:8787/mcp
+pnpm deploy:prod            # op run over app.prod.env (1Password); CI runs it on a merge to main
+pnpm deploy:dev        # dev copy, op run over app.dev.env; or merge to develop (CI deploys)
 ```
 
 The dev copy is a separate Worker, `sleeper-mcp-server-dev`, at
-`https://dev.sleeper-mcp-server.mccorlabs.com/mcp`. A push to any branch except
-`main` deploys it; merging to `main` deploys the live server.
+`https://dev.sleeper-mcp-server.mccorlabs.com/mcp`. A merge to `develop` deploys it; a merge to
+`main` deploys the live server. Feature branches open pull requests into `develop`, which only run
+the tests, and only `develop` merges into `main`.
 
 MIT licensed. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).

@@ -32,7 +32,7 @@ M=[
 caught=0
 for name,a,b in M:
     if orig.count(a)!=1: print("SKIP(not unique)",name,orig.count(a)); continue
-    open(SRC,"w").write(orig.replace(a,b)); shutil.copy(SRC,"src/worker.js")
+    open(SRC,"w").write(orig.replace(a,b))
     ok=True
     for t in ["test/protocol.mjs","test/invariants.mjs"]:
         if subprocess.run(["node",t],capture_output=True,timeout=400).returncode!=0: ok=False;break
@@ -43,5 +43,5 @@ for name,a,b in M:
         r=subprocess.run(["node","test/parity_nba2.mjs","1404691740555841536"],capture_output=True,text=True,timeout=400)
         if "explained by per-game scoring 308" not in r.stdout: ok=False
     print("CAUGHT" if not ok else "SURVIVED",name); caught+= (not ok)
-open(SRC,"w").write(orig); shutil.copy(SRC,"src/worker.js")
+open(SRC,"w").write(orig)
 print(f"mutation: {caught}/{len(M)} caught")

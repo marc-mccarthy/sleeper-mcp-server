@@ -21,9 +21,9 @@ env=dict(os.environ,LEAGUES="1389752965882998784,1389708150566846464")
 caught=0
 for name,a,b in M:
     if orig.count(a)!=1: print("SKIP",name,orig.count(a)); continue
-    open(SRC,"w").write(orig.replace(a,b)); shutil.copy(SRC,"src/worker.js")
+    open(SRC,"w").write(orig.replace(a,b))
     r=subprocess.run(["node","test/advice.mjs"],capture_output=True,text=True,timeout=1200,env=env)
     ok=r.returncode==0
     print("SURVIVED" if ok else "CAUGHT",name,flush=True); caught+=not ok
-open(SRC,"w").write(orig); shutil.copy(SRC,"src/worker.js")
+open(SRC,"w").write(orig)
 print(f"advice mutation: {caught}/{len(M)} caught")
