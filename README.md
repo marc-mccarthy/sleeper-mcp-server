@@ -54,7 +54,7 @@ See [docs/coverage.csv](docs/coverage.csv) (every endpoint → tool → test) an
 pnpm install --frozen-lockfile && pip install numpy scipy
 pnpm test                     # runs against live Sleeper data, locally
 pnpm dev                      # local server at http://localhost:8787/mcp
-pnpm worker:deploy            # op run over app.env (1Password); or push to main (CI deploys)
+pnpm worker:deploy            # op run over app.prod.env (1Password); or push to main (CI deploys)
 pnpm worker:deploy:dev        # dev copy, op run over app.dev.env; or merge to develop (CI deploys)
 ```
 

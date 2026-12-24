@@ -46,7 +46,7 @@ jobs:
       cancel-in-progress: false
     env:
       MCP_URL: ${{ github.ref == 'refs/heads/main' && vars.MCP_URL || vars.DEV_MCP_URL }}
-      ENV_FILE: ${{ github.ref == 'refs/heads/main' && 'app.env' || 'app.dev.env' }}
+      ENV_FILE: ${{ github.ref == 'refs/heads/main' && 'app.prod.env' || 'app.dev.env' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Require MCP_URL so the smoke test hits the Worker this run deploys

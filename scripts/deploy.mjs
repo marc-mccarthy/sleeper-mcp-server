@@ -7,7 +7,7 @@ if (KEYS.some((k) => env[k]?.startsWith("op://"))) {
   process.exit(1);
 }
 if (!env.WORKER_NAME) {
-  console.error('deploy: WORKER_NAME is empty; run through `op run` (pnpm worker:deploy or pnpm worker:deploy:dev) and check the 1Password item "Sleeper MCP Server" or "Sleeper MCP Server Dev"');
+  console.error('deploy: WORKER_NAME is empty; run through `op run` (pnpm worker:deploy or pnpm worker:deploy:dev) and check the 1Password item "Sleeper MCP Server Prod" or "Sleeper MCP Server Dev"');
   process.exit(1);
 }
 const args = ["wrangler", "deploy", "--name", env.WORKER_NAME];
