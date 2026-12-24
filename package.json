@@ -14,7 +14,7 @@
     "test:mutation": "python3 test/mutate.py && python3 test/mutate_advice.py",
     "drift": "python3 test/drift.py",
     "docs": "node scripts/gen_tools.mjs",
-    "dev": "wrangler dev",
+    "local": "wrangler dev",
     "deploy:prod": "op run --env-file=app.prod.env -- node scripts/deploy.mjs",
     "deploy:dev": "op run --env-file=app.dev.env -- node scripts/deploy.mjs"
   },

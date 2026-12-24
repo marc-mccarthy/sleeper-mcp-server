@@ -9,7 +9,7 @@ Read-only MCP server for Sleeper fantasy sports on a Cloudflare Worker (`src/wor
 ```bash
 pnpm install --frozen-lockfile && pip install numpy scipy
 pnpm test                                             # live Sleeper data
-pnpm dev                                              # wrangler dev on :8787/mcp
+pnpm local                                              # wrangler dev on :8787/mcp
 pnpm --dir ~/repos/sleeper-mcp-server deploy:prod   # deploy; agents may run it
 ```
 
