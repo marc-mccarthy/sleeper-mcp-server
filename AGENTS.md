@@ -1,6 +1,6 @@
 # sleeper-mcp-server
 
-Created: 2026-11-10 · Last updated: 2026-11-10
+Created: 2026-11-10 · Last updated: 2026-12-24
 
 Read-only MCP server for Sleeper fantasy sports on a Cloudflare Worker (`src/worker.js`).
 
