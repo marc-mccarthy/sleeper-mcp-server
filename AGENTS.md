@@ -2,22 +2,30 @@
 
 Created: 2026-11-10 · Last updated: 2026-12-24
 
-Read-only MCP server for Sleeper fantasy sports on a Cloudflare Worker (`src/worker.js`).
-
 ## Commands
 
 ```bash
 pnpm install --frozen-lockfile && pip install numpy scipy
-pnpm test                                             # live Sleeper data
-pnpm deploy:local                                              # wrangler dev on :8787/mcp
-pnpm --dir ~/repos/sleeper-mcp-server deploy:prod   # deploy; agents may run it
+pnpm test              # the whole suite, in process, against live Sleeper data
+node test/protocol.mjs # one test file; the same for any .mjs file in test/
+pnpm test:parity       # scoring parity against Sleeper's own numbers
+pnpm test:mutation     # mutation tests (python3 test/mutate.py and test/mutate_advice.py)
+pnpm test:live         # the suite against the production Worker, through op run
+pnpm docs              # regenerate docs/TOOLS.md
+pnpm deploy:local      # wrangler dev on :8787/mcp
+pnpm deploy:dev        # deploy the dev copy
+pnpm deploy:prod       # deploy production
 ```
 
-Deploy settings live in the 1Password item "Sleeper MCP Server Prod"; `app.prod.env` (committed) holds only
-`op://` refs to it, resolved by `op run`. Pushing to `main` also deploys through CI with the same
-`app.prod.env`.
+There is no lint or typecheck script.
 
-The dev copy, Worker `sleeper-mcp-server-dev`, uses the item "Sleeper MCP Server Dev" through
-`app.dev.env` (same keys as `app.prod.env`). `pnpm deploy:dev` deploys it, and so does a merge to
-`develop`; a merge to `main` deploys live. A pull request only runs the tests. The GitHub
-variable `DEV_MCP_URL` is the dev smoke-test address.
+## Conventions
+
+- Agents may run `pnpm deploy:prod`.
+
+## Gotchas
+
+- The tests call Sleeper's real API, so they need the network. With `MCP_URL` set they test the server at that
+  address in place of `src/worker.js`.
+- `name` in `wrangler.jsonc` is only the default for `pnpm deploy:local`. A deploy takes the Worker name from
+  `WORKER_NAME` in the env file (`scripts/deploy.mjs`).
