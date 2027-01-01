@@ -52,7 +52,7 @@ t("base64 Mcp-Name accepted", x.status === 200 && j.result.resultType === "compl
 x = await raw("POST", H({ "MCP-Protocol-Version": "2025-06-18", "Mcp-Method": "tools/list" }), body("tools/list")); j = await x.json();
 t("header/body version mismatch -> 400/-32020", x.status === 400 && j.error.code === -32020, [x.status, j]);
 x = await raw("POST", H({ "MCP-Protocol-Version": "1900-01-01", "Mcp-Method": "tools/list" }), body("tools/list", {}, "1900-01-01")); j = await x.json();
-t("unsupported version -> 400/-32022 + data", x.status === 400 && j.error.code === -32022 && j.error.data.supported.includes("2026-07-28") && j.error.data.requested === "1900-01-01", [x.status, j]);
+t("unsupported version -> 400/-32022 + data", x.status === 400 && j.error.code === -32022 && j.error.message === "Unsupported protocol version" && j.error.data.supported.includes("2026-07-28") && j.error.data.requested === "1900-01-01", [x.status, j]);
 x = await raw("POST", H({ "MCP-Protocol-Version": "2026-07-28", "Mcp-Method": "resources/list" }), body("resources/list")); j = await x.json();
 t("unadvertised method -> 404/-32601", x.status === 404 && j.error.code === -32601, [x.status, j]);
 x = await raw("POST", H({ "MCP-Protocol-Version": "2026-07-28", "Mcp-Method": "ping" }), body("ping")); j = await x.json();

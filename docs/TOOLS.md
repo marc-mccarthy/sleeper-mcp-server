@@ -407,7 +407,7 @@ Most added or dropped players across all Sleeper leagues over the last N hours (
 | `type` | string (add / drop) | no | default "add" |
 | `lookback_hours` | integer | no | default 24; 1–168 |
 | `limit` | integer | no | default 25; 1–200 |
-| `league_id` | string | no | Optional: mark which trending players are free agents in this league. |
+| `league_id` | string | no | Optional: mark which trending players are free agents in this league; its sport is used. |
 
 Returns (top-level): `sport`, `type`, `players`, `attribution`. Upstream: E05, E17, E18.
 
