@@ -4,42 +4,42 @@
 
 | Tool | What it answers | Sleeper endpoints |
 |---|---|---|
-| `analyze_trade` | Evaluates a trade for both teams in a league: rest-of-season projected points of the players moving, and the change in each… |  |
-| `compare_players` | Side-by-side comparison of 2-10 players in a league's scoring (or a preset): this week's projection and opponent,… |  |
+| `analyze_trade` | Evaluates a trade for both teams in a league: rest-of-season projected points of the players moving, and the change in each… | E01, E04, E05, E06, E13, E17, E21, E29 |
+| `compare_players` | Side-by-side comparison of 2-10 players in a league's scoring (or a preset): this week's projection and opponent,… | E04, E05, E06, E13, E17, E21, E23, E29, E33 |
 | `get_competitions` | Soccer competitions Sleeper covers (club or international): name, abbreviation, season and stages. | E36 |
-| `get_depth_chart` | A team's depth chart by position slot (e.g. QB, RB, WR1, WR2, WR3, TE, K, LDE, MLB, LCB, FS for NFL; PG, SG, SF, PF, C for… | E40 |
+| `get_depth_chart` | A team's depth chart by position slot (e.g. QB, RB, WR1, WR2, WR3, TE, K, LDE, MLB, LCB, FS for NFL; PG, SG, SF, PF, C for… | E13, E17, E21, E40 |
 | `get_draft` | One draft in full: type (snake/auction/linear), status, settings (rounds, timer, budget), draft order by user and slot→roster… | E14, E16 |
-| `get_draft_picks` | Every pick made in a draft, in order: round, pick number, slot, roster, who picked, the player (name, position, team), keeper… | E15, E17 |
+| `get_draft_picks` | Every pick made in a draft, in order: round, pick number, slot, roster, who picked, the player (name, position, team), keeper… | E14, E15, E17 |
 | `get_drafts` | All drafts for a league (type, status, start time, order, settings). Use get_draft or get_draft_picks for one draft. | E12 |
-| `get_free_agents` | Best players not on any roster in a league (any sport with projections), sorted by league-scored projection for the week.… | E05, E17, E21 |
+| `get_free_agents` | Best players not on any roster in a league (any sport with projections), sorted by league-scored projection for the week.… | E04, E05, E13, E17, E21 |
 | `get_league` | Everything about one league: sport, slots and which positions each slot accepts, full scoring_settings and format,… | E04 |
-| `get_league_users` | Every member of a league: user_id, display name, team name, which roster they own or co-own (roster_id, role), commissioner… | E06 |
-| `get_matchup` | One user's matchup for a week: their lineup and their opponent's, with league-scored projections, projected totals and actual… | E01, E05, E07, E08 |
-| `get_matchups` | Every head-to-head matchup in a league for a week: both lineups with league-scored projections, projected totals and actual… | E06, E07, E17, E21 |
-| `get_my_roster` | One user's roster in a league: starters (an empty slot shows as id "0"), bench, IR, taxi, record, FAAB used, with injury… | E01, E05, E06, E17, E21 |
-| `get_player` | One player's full profile by player_id (any sport): team, positions, status, depth chart, bio, external ids, headshot URL, plus… | E17, E31 |
-| `get_player_history` | One player's stats or projections for every week of a season (game log), with fantasy points per week (league-scored if… | E25, E26 |
+| `get_league_users` | Every member of a league: user_id, display name, team name, which roster they own or co-own (roster_id, role), commissioner… | E05, E06 |
+| `get_matchup` | One user's matchup for a week: their lineup and their opponent's, with league-scored projections, projected totals and actual… | E01, E04, E05, E06, E07, E08, E13, E17, E21 |
+| `get_matchups` | Every head-to-head matchup in a league for a week: both lineups with league-scored projections, projected totals and actual… | E04, E05, E06, E07, E13, E17, E21 |
+| `get_my_roster` | One user's roster in a league: starters (an empty slot shows as id "0"), bench, IR, taxi, record, FAAB used, with injury… | E01, E04, E05, E06, E13, E17, E21 |
+| `get_player` | One player's full profile by player_id (any sport): team, positions, status, depth chart, bio, external ids, headshot URL, plus… | E13, E21, E31 |
+| `get_player_history` | One player's stats or projections for every week of a season (game log), with fantasy points per week (league-scored if… | E04, E13, E17, E25, E26 |
 | `get_player_news` | Latest news blurbs for one player (headline, analysis, source, published time). Available mainly for NFL (and some college… | E32 |
-| `get_player_research` | How widely each player is rostered and started across Sleeper leagues for a week (or the season): owned % and started %.… | E17, E33 |
-| `get_player_stats` | Actual stat lines and fantasy points for a week, a whole season or one calendar date, any sport. Scored with a league's… | E13, E17, E23, E24, E30, E41 |
+| `get_player_research` | How widely each player is rostered and started across Sleeper leagues for a week (or the season): owned % and started %.… | E13, E17, E33 |
+| `get_player_stats` | Actual stat lines and fantasy points for a week, a whole season or one calendar date, any sport. Scored with a league's… | E04, E13, E17, E23, E24, E30 |
 | `get_playoff_bracket` | A league's playoff bracket(s): winners, losers or both. Each match: round r, match m, roster ids t1/t2, winner w, loser l,… | E08, E09 |
-| `get_projections` | Projected stat lines and fantasy points for a week (or the whole season), any sport with projections (nfl, nba). Scored with a… | E13, E17, E21, E22, E42 |
-| `get_ros_projections` | League-scored projections for every remaining week through the league's last playoff week (or a chosen week): per-week points… |  |
-| `get_rosters` | Every team in a league: owner, record, points for/against, waiver position and FAAB used, starters/bench/IR/taxi with injury… | E05, E06, E17, E21 |
+| `get_projections` | Projected stat lines and fantasy points for a week (or the whole season), any sport with projections (nfl, nba). Scored with a… | E04, E13, E17, E21, E22 |
+| `get_ros_projections` | League-scored projections for every remaining week through the league's last playoff week (or a chosen week): per-week points… | E04, E05, E06, E13, E17, E21, E29 |
+| `get_rosters` | Every team in a league: owner, record, points for/against, waiver position and FAAB used, starters/bench/IR/taxi with injury… | E04, E05, E06, E13, E17, E21 |
 | `get_schedule` | A sport's game schedule for a season (regular or post): week, date, home, away, status. Filter by week or team. Use it to find… | E13, E27 |
-| `get_scores` | Live and final game scores for a sport, by calendar date (any sport incl. golf, tennis, soccer) or by season + week (nfl, nba,… | E13, E28, E29 |
-| `get_sport_state` | Current season, week (leg), season type and key dates for a sport. Use it to learn 'this week' before other calls. | E13, E35 |
+| `get_scores` | Live and final game scores for a sport, by calendar date (any sport incl. golf, tennis, soccer) or by season + week (nfl, nba,… | E13, E17, E28, E29 |
+| `get_sport_state` | Current season, week (leg), season type and key dates for a sport. Use it to learn 'this week' before other calls. | E13 |
 | `get_teams` | All teams in a sport with full name, city, conference/division, colors, and (NFL) bye week, head coach and coordinators. | E34 |
 | `get_traded_picks` | Every future draft pick in a league that has changed hands: season, round, original roster (roster_id), current owner… | E11 |
-| `get_transactions` | A league's transactions for a week/round: waiver claims (with FAAB bids), free-agent adds, drops, trades (incl. traded picks… | E10, E13, E17 |
-| `get_trending_players` | Most added or dropped players across all Sleeper leagues over the last N hours (default 24). Data from Sleeper; credit Sleeper… | E05, E17, E18 |
+| `get_transactions` | A league's transactions for a week/round: waiver claims (with FAAB bids), free-agent adds, drops, trades (incl. traded picks… | E04, E10, E13, E17 |
+| `get_trending_players` | Most added or dropped players across all Sleeper leagues over the last N hours (default 24). Data from Sleeper; credit Sleeper… | E04, E05, E17, E18 |
 | `get_user` | Look up a Sleeper user by username or user id: user_id, username, display_name, avatar URLs. | E01 |
-| `get_user_drafts` | All drafts a user is in for a sport and season (league drafts and mock drafts): draft_id, type, status, start time, settings. | E01, E03 |
+| `get_user_drafts` | All drafts a user is in for a sport and season (league drafts and mock drafts): draft_id, type, status, start time, settings. | E01, E03, E13 |
 | `get_user_leagues` | All of a user's leagues for a sport and season (default: nfl, current season) with slots, scoring format, waivers and playoff… | E01, E02, E13 |
-| `optimize_lineup` | The best legal lineup for a user's team this week (or any week) under the league's own slots and scoring, using league-scored… |  |
-| `preview_matchup` | A user's matchup for a week: both teams' best possible lineups and current lineups with league-scored projections, the… |  |
-| `search_players` | Find players by name (and/or position, team) in any sport: player_id, positions, team, status, injury, depth chart, age,… | E17 |
-| `suggest_waivers` | Ranked add/drop moves for a user's team: each free agent paired with the drop that most improves the best-lineup points over… |  |
+| `optimize_lineup` | The best legal lineup for a user's team this week (or any week) under the league's own slots and scoring, using league-scored… | E01, E04, E05, E06, E13, E17, E21, E29 |
+| `preview_matchup` | A user's matchup for a week: both teams' best possible lineups and current lineups with league-scored projections, the… | E01, E04, E05, E06, E07, E13, E17, E21 |
+| `search_players` | Find players by name (and/or position, team) in any sport: player_id, positions, team, status, injury, depth chart, age,… | E13, E17, E21 |
+| `suggest_waivers` | Ranked add/drop moves for a user's team: each free agent paired with the drop that most improves the best-lineup points over… | E01, E04, E05, E06, E13, E17, E21, E29 |
 
 ## Details
 
@@ -55,7 +55,7 @@ Evaluates a trade for both teams in a league: rest-of-season projected points of
 | `get` | array | yes | Players as Sleeper ids or names, e.g. ["4046", "Josh Allen"] |
 | `through_week` | integer | no | Week / scoring period (default: the sport's current week). NFL weeks are 1-18.; 1–30 |
 
-Returns (top-level): `verdict`, `you`, `partner`, `weeks`. Upstream: —.
+Returns (top-level): `verdict`, `you`, `partner`, `weeks`. Upstream: E01, E04, E05, E06, E13, E17, E21, E29.
 
 ### `compare_players` — Compare players
 
@@ -68,7 +68,7 @@ Side-by-side comparison of 2-10 players in a league's scoring (or a preset): thi
 | `sport` | string (nfl / nba / mlb / nhl / wnba / cfb / cbb / lcs / lec / lck / cs / golf / mma / tennis) | no | Sport (default nfl). Season-long leagues exist for nfl and nba.; default "nfl" |
 | `preset` | string (half_ppr / ppr / std) | no |  |
 
-Returns (top-level): `players`, `best_this_week`, `best_rest_of_season`. Upstream: —.
+Returns (top-level): `players`, `best_this_week`, `best_rest_of_season`. Upstream: E04, E05, E06, E13, E17, E21, E23, E29, E33.
 
 ### `get_competitions` — Soccer competitions
 
@@ -89,7 +89,7 @@ A team's depth chart by position slot (e.g. QB, RB, WR1, WR2, WR3, TE, K, LDE, M
 | `sport` | string (nfl / nba) | no | default "nfl" |
 | `team` | string | yes | Team abbreviation, e.g. KC or LAL |
 
-Returns (top-level): `sport`, `team`, `depth_chart`. Upstream: E40.
+Returns (top-level): `sport`, `team`, `depth_chart`. Upstream: E13, E17, E21, E40.
 
 ### `get_draft` — Draft
 
@@ -110,7 +110,7 @@ Every pick made in a draft, in order: round, pick number, slot, roster, who pick
 | `draft_id` | string | yes | Sleeper draft id (from get_drafts or get_user_drafts). |
 | `limit` | integer | no | default 1000; 1–1000 |
 
-Returns (top-level): `draft_id`, `picks`. Upstream: E15, E17.
+Returns (top-level): `draft_id`, `picks`. Upstream: E14, E15, E17.
 
 ### `get_drafts` — League drafts
 
@@ -134,7 +134,7 @@ Best players not on any roster in a league (any sport with projections), sorted 
 | `limit` | integer | no | default 15; 1–200 |
 | `include_injured` | boolean | no | default false |
 
-Returns (top-level): `league_id`, `week`, `players`. Upstream: E05, E17, E21.
+Returns (top-level): `league_id`, `week`, `players`. Upstream: E04, E05, E13, E17, E21.
 
 ### `get_league` — League
 
@@ -154,7 +154,7 @@ Every member of a league: user_id, display name, team name, which roster they ow
 |---|---|---|---|
 | `league_id` | string | yes | Sleeper league id (from get_user_leagues). |
 
-Returns (top-level): `league_id`, `users`. Upstream: E06.
+Returns (top-level): `league_id`, `users`. Upstream: E05, E06.
 
 ### `get_matchup` — My matchup
 
@@ -166,7 +166,7 @@ One user's matchup for a week: their lineup and their opponent's, with league-sc
 | `league_id` | string | yes | Sleeper league id (from get_user_leagues). |
 | `week` | integer | no | Week / scoring period (default: the sport's current week). NFL weeks are 1-18.; 1–30 |
 
-Returns (top-level): `week`, `you`, `opponent`, `reason`, `note`. Upstream: E01, E05, E07, E08.
+Returns (top-level): `week`, `you`, `opponent`, `reason`, `note`. Upstream: E01, E04, E05, E06, E07, E08, E13, E17, E21.
 
 ### `get_matchups` — Matchups
 
@@ -177,7 +177,7 @@ Every head-to-head matchup in a league for a week: both lineups with league-scor
 | `league_id` | string | yes | Sleeper league id (from get_user_leagues). |
 | `week` | integer | no | Week / scoring period (default: the sport's current week). NFL weeks are 1-18.; 1–30 |
 
-Returns (top-level): `league_id`, `week`, `matchups`. Upstream: E06, E07, E17, E21.
+Returns (top-level): `league_id`, `week`, `matchups`. Upstream: E04, E05, E06, E07, E13, E17, E21.
 
 ### `get_my_roster` — My roster
 
@@ -189,7 +189,7 @@ One user's roster in a league: starters (an empty slot shows as id "0"), bench, 
 | `league_id` | string | yes | Sleeper league id (from get_user_leagues). |
 | `week` | integer | no | Week / scoring period (default: the sport's current week). NFL weeks are 1-18.; 1–30 |
 
-Returns (top-level): `roster_id`, `week`, `starters`, `bench`. Upstream: E01, E05, E06, E17, E21.
+Returns (top-level): `roster_id`, `week`, `starters`, `bench`. Upstream: E01, E04, E05, E06, E13, E17, E21.
 
 ### `get_player` — Player
 
@@ -200,7 +200,7 @@ One player's full profile by player_id (any sport): team, positions, status, dep
 | `player_id` | string | yes | Sleeper player id (from search_players). NFL team defenses use the team abbreviation, e.g. "KC". |
 | `sport` | string (nfl / nba / mlb / nhl / wnba / cfb / cbb / lcs / lec / lck / cs / golf / mma / tennis / clubsoccer / intlsoccer) | no | Sport (default nfl).; default "nfl" |
 
-Returns (top-level): `sport`, `player`. Upstream: E17, E31.
+Returns (top-level): `sport`, `player`. Upstream: E13, E21, E31.
 
 ### `get_player_history` — Player game log
 
@@ -216,7 +216,7 @@ One player's stats or projections for every week of a season (game log), with fa
 | `league_id` | string | no | Sleeper league id (from get_user_leagues). |
 | `preset` | string (half_ppr / ppr / std) | no |  |
 
-Returns (top-level): `player_id`, `season`, `weeks`, `total`. Upstream: E25, E26.
+Returns (top-level): `player_id`, `season`, `weeks`, `total`. Upstream: E04, E13, E17, E25, E26.
 
 ### `get_player_news` — Player news
 
@@ -243,7 +243,7 @@ How widely each player is rostered and started across Sleeper leagues for a week
 | `player_ids` | array | no |  |
 | `limit` | integer | no | default 50; 1–500 |
 
-Returns (top-level): `sport`, `season`, `players`. Upstream: E17, E33.
+Returns (top-level): `sport`, `season`, `players`. Upstream: E13, E17, E33.
 
 ### `get_player_stats` — Player stats
 
@@ -265,7 +265,7 @@ Actual stat lines and fantasy points for a week, a whole season or one calendar 
 | `offset` | integer | no | Skip this many rows (paging; see next_offset).; default 0; 0–20000 |
 | `include_stats` | boolean | no | default false |
 
-Returns (top-level): `sport`, `season`, `week`, `scoring_format`, `players`. Upstream: E13, E17, E23, E24, E30, E41.
+Returns (top-level): `sport`, `season`, `week`, `scoring_format`, `players`. Upstream: E04, E13, E17, E23, E24, E30.
 
 ### `get_playoff_bracket` — Playoff bracket
 
@@ -297,7 +297,7 @@ Projected stat lines and fantasy points for a week (or the whole season), any sp
 | `offset` | integer | no | Skip this many rows (paging; see next_offset).; default 0; 0–20000 |
 | `include_stats` | boolean | no | default false |
 
-Returns (top-level): `sport`, `season`, `week`, `scoring_format`, `players`. Upstream: E13, E17, E21, E22, E42.
+Returns (top-level): `sport`, `season`, `week`, `scoring_format`, `players`. Upstream: E04, E13, E17, E21, E22.
 
 ### `get_ros_projections` — Rest-of-season projections
 
@@ -312,7 +312,7 @@ League-scored projections for every remaining week through the league's last pla
 | `through_week` | integer | no | Week / scoring period (default: the sport's current week). NFL weeks are 1-18.; 1–30 |
 | `limit` | integer | no | default 20; 1–100 |
 
-Returns (top-level): `league_id`, `weeks`, `players`. Upstream: —.
+Returns (top-level): `league_id`, `weeks`, `players`. Upstream: E04, E05, E06, E13, E17, E21, E29.
 
 ### `get_rosters` — All rosters
 
@@ -323,7 +323,7 @@ Every team in a league: owner, record, points for/against, waiver position and F
 | `league_id` | string | yes | Sleeper league id (from get_user_leagues). |
 | `week` | integer | no | Week / scoring period (default: the sport's current week). NFL weeks are 1-18.; 1–30 |
 
-Returns (top-level): `league_id`, `week`, `scoring_format`, `rosters`. Upstream: E05, E06, E17, E21.
+Returns (top-level): `league_id`, `week`, `scoring_format`, `rosters`. Upstream: E04, E05, E06, E13, E17, E21.
 
 ### `get_schedule` — Schedule
 
@@ -351,7 +351,7 @@ Live and final game scores for a sport, by calendar date (any sport incl. golf, 
 | `week` | integer | no | Week / scoring period (default: the sport's current week). NFL weeks are 1-18.; 1–30 |
 | `season_type` | string (regular / post / pre) | no | default "regular" |
 
-Returns (top-level): `sport`, `games`. Upstream: E13, E28, E29.
+Returns (top-level): `sport`, `games`. Upstream: E13, E17, E28, E29.
 
 ### `get_sport_state` — Sport state
 
@@ -361,7 +361,7 @@ Current season, week (leg), season type and key dates for a sport. Use it to lea
 |---|---|---|---|
 | `sport` | string (nfl / nba / mlb / nhl / wnba / cfb / cbb / lcs / lec / lck / cs / golf / mma / tennis) | no | Sport (default nfl). Season-long leagues exist for nfl and nba.; default "nfl" |
 
-Returns (top-level): `sport`, `available`, `state`. Upstream: E13, E35.
+Returns (top-level): `sport`, `available`, `state`. Upstream: E13.
 
 ### `get_teams` — Teams
 
@@ -395,7 +395,7 @@ A league's transactions for a week/round: waiver claims (with FAAB bids), free-a
 | `type` | string (waiver / free_agent / trade / commissioner) | no |  |
 | `status` | string (complete / failed / pending) | no |  |
 
-Returns (top-level): `league_id`, `week`, `transactions`. Upstream: E10, E13, E17.
+Returns (top-level): `league_id`, `week`, `transactions`. Upstream: E04, E10, E13, E17.
 
 ### `get_trending_players` — Trending players
 
@@ -409,7 +409,7 @@ Most added or dropped players across all Sleeper leagues over the last N hours (
 | `limit` | integer | no | default 25; 1–200 |
 | `league_id` | string | no | Optional: mark which trending players are free agents in this league; its sport is used. |
 
-Returns (top-level): `sport`, `type`, `players`, `attribution`. Upstream: E05, E17, E18.
+Returns (top-level): `sport`, `type`, `players`, `attribution`. Upstream: E04, E05, E17, E18.
 
 ### `get_user` — User
 
@@ -431,7 +431,7 @@ All drafts a user is in for a sport and season (league drafts and mock drafts): 
 | `sport` | string (nfl / nba / mlb / nhl / wnba / cfb / cbb / lcs / lec / lck / cs / golf / mma / tennis) | no | Sport (default nfl). Season-long leagues exist for nfl and nba.; default "nfl" |
 | `season` | string | no | Season year, e.g. "2026" (default: current). |
 
-Returns (top-level): `user`, `sport`, `season`, `drafts`. Upstream: E01, E03.
+Returns (top-level): `user`, `sport`, `season`, `drafts`. Upstream: E01, E03, E13.
 
 ### `get_user_leagues` — User's leagues
 
@@ -456,7 +456,7 @@ The best legal lineup for a user's team this week (or any week) under the league
 | `week` | integer | no | Week / scoring period (default: the sport's current week). NFL weeks are 1-18.; 1–30 |
 | `avoid_questionable` | boolean | no | Also bench Questionable/Doubtful players.; default false |
 
-Returns (top-level): `week`, `optimal_total`, `current_total`, `gain`, `lineup`, `changes`. Upstream: —.
+Returns (top-level): `week`, `optimal_total`, `current_total`, `gain`, `lineup`, `changes`. Upstream: E01, E04, E05, E06, E13, E17, E21, E29.
 
 ### `preview_matchup` — Matchup preview
 
@@ -468,7 +468,7 @@ A user's matchup for a week: both teams' best possible lineups and current lineu
 | `league_id` | string | yes | Sleeper league id (from get_user_leagues). |
 | `week` | integer | no | Week / scoring period (default: the sport's current week). NFL weeks are 1-18.; 1–30 |
 
-Returns (top-level): `week`, `you`, `opponent`, `projected_margin`, `win_probability`. Upstream: —.
+Returns (top-level): `week`, `you`, `opponent`, `projected_margin`, `win_probability`. Upstream: E01, E04, E05, E06, E07, E13, E17, E21.
 
 ### `search_players` — Search players
 
@@ -483,7 +483,7 @@ Find players by name (and/or position, team) in any sport: player_id, positions,
 | `active_only` | boolean | no | default true |
 | `limit` | integer | no | default 10; 1–100 |
 
-Returns (top-level): `sport`, `players`. Upstream: E17.
+Returns (top-level): `sport`, `players`. Upstream: E13, E17, E21.
 
 ### `suggest_waivers` — Suggest waiver moves
 
@@ -498,4 +498,4 @@ Ranked add/drop moves for a user's team: each free agent paired with the drop th
 | `limit` | integer | no | default 5; 1–20 |
 | `protect` | array | no | Players (ids or names) never to drop |
 
-Returns (top-level): `week`, `moves`, `faab_remaining`. Upstream: —.
+Returns (top-level): `week`, `moves`, `faab_remaining`. Upstream: E01, E04, E05, E06, E13, E17, E21, E29.
