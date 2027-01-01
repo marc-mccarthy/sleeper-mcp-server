@@ -42,7 +42,7 @@ Every pull request runs the tests and the scoring checks, and a merge runs them 
 - Lineups are exactly optimal (independent `scipy` assignment solver)
 - MCP 2026-07-28 + legacy 2025-11-25 / 2025-06-18 / 2025-03-26 / 2024-11-05 conformance
 - Every tool's output validates against its `outputSchema`
-- Mutation testing: every injected bug is caught
+- Mutation testing: `pnpm test:mutate` injects known bugs and lists any the tests miss
 - Model evals: questions answered by agents using only these tools, graded against raw Sleeper data
 
 See [docs/coverage.csv](docs/coverage.csv) (every endpoint → tool → test) and [docs/CONSTRAINTS.md](docs/CONSTRAINTS.md).
