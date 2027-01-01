@@ -28,7 +28,7 @@ It cannot set lineups, make claims or trades, or read chat. Sleeper has no publi
 | Client | How |
 |---|---|
 | Claude (web/desktop) | Settings → Connectors → Add custom connector → paste the endpoint URL |
-| Claude Code | `claude mcp add --transport http sleeper https://sleeper-mcp-server.mccorlabs.com/mcp` |
+| Claude Code | `claude mcp add --scope user --transport http sleeper https://sleeper-mcp-server.mccorlabs.com/mcp`. User-global install: works in every folder. |
 | ChatGPT | Settings → Connectors → Create → paste the endpoint URL (no auth) |
 | Cursor / VS Code | `{"mcpServers": {"sleeper": {"url": "https://sleeper-mcp-server.mccorlabs.com/mcp"}}}` |
 
