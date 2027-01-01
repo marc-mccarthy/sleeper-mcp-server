@@ -1,4 +1,4 @@
-import subprocess,shutil,sys
+import subprocess,sys
 SRC="src/worker.js"; orig=open(SRC).read()
 ONLY=None
 M=[
@@ -29,19 +29,16 @@ M=[
 ("TEAM rows leak","if (!POSU && /^TEAM_/.test(id)) continue;",""),
 ("history total","Math.round(weeks.reduce((x, w) => x + (w.points || 0), 0) * 100) / 100","weeks.length"),
 ]
+CHECKS=[["test/protocol.mjs"],["test/invariants.mjs"],["test/parity.mjs","1389752965882998784"],["test/parity_nba2.mjs","1404691740555841536"]]
+def passes(): return all(subprocess.run(["node",*c],capture_output=True,timeout=400).returncode==0 for c in CHECKS)
+if not passes(): sys.exit("mutation: the unmodified code fails its checks, so no result would mean anything")
 caught=0
-for name,a,b in M:
-    if orig.count(a)!=1: print("SKIP(not unique)",name,orig.count(a)); continue
-    open(SRC,"w").write(orig.replace(a,b))
-    ok=True
-    for t in ["test/protocol.mjs","test/invariants.mjs"]:
-        if subprocess.run(["node",t],capture_output=True,timeout=400).returncode!=0: ok=False;break
-    if ok:
-        r=subprocess.run(["node","test/parity.mjs","1389752965882998784"],capture_output=True,text=True,timeout=400)
-        if "mismatches 0" not in r.stdout: ok=False
-    if ok:
-        r=subprocess.run(["node","test/parity_nba2.mjs","1404691740555841536"],capture_output=True,text=True,timeout=400)
-        if "explained by per-game scoring 308" not in r.stdout: ok=False
-    print("CAUGHT" if not ok else "SURVIVED",name); caught+= (not ok)
-open(SRC,"w").write(orig)
+try:
+    for name,a,b in M:
+        if orig.count(a)!=1: print("SKIP(not unique)",name,orig.count(a)); continue
+        open(SRC,"w").write(orig.replace(a,b))
+        ok=passes()
+        print("SURVIVED" if ok else "CAUGHT",name,flush=True); caught+= (not ok)
+finally:
+    open(SRC,"w").write(orig)
 print(f"mutation: {caught}/{len(M)} caught")

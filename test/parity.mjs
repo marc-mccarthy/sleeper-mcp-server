@@ -15,3 +15,4 @@ for (const L of leagues) {
   console.log(lg.name, lg.sport, "checked through", n);
 }
 console.log("starters checked",n,"mismatches",bad);
+if (n === 0 || bad > 0) process.exitCode = 1;

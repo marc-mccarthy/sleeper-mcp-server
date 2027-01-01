@@ -1,4 +1,4 @@
-import subprocess,shutil,os
+import subprocess,os
 SRC="src/worker.js"; orig=open(SRC).read()
 M=[
 ("ignore slot eligibility","return p.positions.some((x) => elig[i].has(x)) ? -p.pts : BIG;","return -p.pts;"),
