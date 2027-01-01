@@ -12,3 +12,4 @@ for (const [w,[a,b]] of Object.entries(weeks)) {
   for (const id of ids){ if(pp[id]===0){zero++;continue;} n++; const g=games[id]||[]; let hit=false; for(let m=0;m<(1<<g.length)&&!hit;m++){let s=0;for(let k=0;k<g.length;k++)if(m>>k&1)s+=g[k]; if(Math.abs(s-pp[id])<0.011)hit=true;} if(hit)ok++; else console.log("NO SUBSET",w,id,pp[id],g); }
 }
 console.log("nonzero players",n,"explained by per-game scoring",ok,"zero-point (never started)",zero);
+if (n === 0 || ok !== n) process.exitCode = 1;

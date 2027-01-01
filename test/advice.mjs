@@ -12,6 +12,8 @@ const LEAGUES = (process.env.LEAGUES || "1389752965882998784,1355020740948168704
 for (const L of LEAGUES) {
   const lg = (await call("get_league", { league_id: L })).structuredContent;
   const ro = (await call("get_rosters", { league_id: L })).structuredContent.rosters;
+  const games = lg.sport === "nfl" ? (await call("get_scores", { sport: "nfl", season: lg.season, week: lg.current_leg || 1 })).structuredContent.games : [];
+  const started = new Set(games.filter((g) => g.is_over || ["in_progress", "complete"].includes(g.status)).flatMap((g) => [g.home.team, g.away.team]));
   for (const week of [undefined, (lg.current_leg || 1) + 1]) {
     const res = await Promise.all(ro.map((r) => call("optimize_lineup", { username: r.owner_id, league_id: L, ...(week ? { week } : {}) })));
     res.forEach((x, i) => {
@@ -22,10 +24,12 @@ for (const L of LEAGUES) {
       t("legal slots", lu.every((e) => !e.id || e.positions.some((p) => (SLOT[e.slot] || [e.slot]).includes(p))), lu);
       t("no Out/IR starters (unless locked)", lu.every((e) => e.locked || !e.id || !["Out", "IR", "Sus", "Suspended", "PUP", "NA"].includes(e.injury)), lu.filter((e) => ["Out","IR"].includes(e.injury)));
       t("total = sum", Math.abs(o.optimal_total - r2(lu.reduce((a, e) => a + (e.proj && !["Out","IR","Sus","Suspended","PUP","NA","DNR","COV"].includes(e.injury) ? e.proj : 0), 0))) < 0.02 || lu.some((e) => e.locked), [o.optimal_total]);
+      const gone = (p) => o.week === lg.current_leg && started.has(p.team);
+      t("no player whose game has started is moved in", lu.every((e) => !e.id || e.locked || !gone(e)), lu.filter((e) => e.id && !e.locked && gone(e)));
       t("optimal >= current", o.optimal_total + 0.01 >= o.current_total, [o.optimal_total, o.current_total]);
       t("gain = optimal - current", Math.abs(o.gain - r2(o.optimal_total - o.current_total)) < 0.02);
       if (!lu.some((e) => e.locked)) {
-        const pool = [...lu.filter((e) => e.id), ...o.bench].map((p) => ({ positions: p.positions, proj: p.proj && !["Out","IR","Sus","Suspended","PUP","NA","DNR","COV"].includes(p.injury) ? p.proj : 0 }));
+        const pool = [...lu.filter((e) => e.id), ...o.bench.filter((p) => !gone(p))].map((p) => ({ positions: p.positions, proj: p.proj && !["Out","IR","Sus","Suspended","PUP","NA","DNR","COV"].includes(p.injury) ? p.proj : 0 }));
         brute(lg.starting_slots, pool.filter((p) => p.proj > 0)); CASES[CASES.length - 1].got = o.optimal_total; CASES[CASES.length - 1].tag = L + " r" + ro[i].roster_id + " w" + o.week;
       }
     });

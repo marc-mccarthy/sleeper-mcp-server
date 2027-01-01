@@ -1,7 +1,6 @@
 # Sleeper MCP server (unofficial)
 
 [![CI](https://github.com/marc-mccarthy/sleeper-mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/marc-mccarthy/sleeper-mcp-server/actions/workflows/ci.yml)
-[![Nightly](https://github.com/marc-mccarthy/sleeper-mcp-server/actions/workflows/nightly.yml/badge.svg)](https://github.com/marc-mccarthy/sleeper-mcp-server/actions/workflows/nightly.yml)
 
 A read-only MCP server that gives any AI assistant Sleeper fantasy data **and real decisions**, all scored with your league's own rules, for every sport Sleeper covers: NFL, NBA, MLB, NHL, WNBA, college football and basketball, LoL esports (LCS/LEC/LCK), CS, golf, MMA, tennis and soccer.
 
@@ -29,7 +28,7 @@ It cannot set lineups, make claims or trades, or read chat. Sleeper has no publi
 | Client | How |
 |---|---|
 | Claude (web/desktop) | Settings → Connectors → Add custom connector → paste the endpoint URL |
-| Claude Code | `claude mcp add --transport http sleeper https://sleeper-mcp-server.mccorlabs.com/mcp` |
+| Claude Code | `claude mcp add --scope user --transport http sleeper https://sleeper-mcp-server.mccorlabs.com/mcp`. User-global install: works in every folder. |
 | ChatGPT | Settings → Connectors → Create → paste the endpoint URL (no auth) |
 | Cursor / VS Code | `{"mcpServers": {"sleeper": {"url": "https://sleeper-mcp-server.mccorlabs.com/mcp"}}}` |
 
@@ -37,13 +36,13 @@ Try: *"My Sleeper username is X. Do my weekly checkup."*
 
 ## How it's checked
 
-Every push runs the full suite. Every night, production and all 42 upstream endpoints are re-checked, and an issue is opened if anything breaks.
+Every pull request runs the tests and the scoring checks, and a merge runs them again before it deploys. Every night, production and all 42 upstream endpoints are re-checked, and an issue is opened if anything breaks.
 
 - Points match Sleeper's own numbers exactly (thousands of NFL starters across 8 leagues; every NBA player-week)
 - Lineups are exactly optimal (independent `scipy` assignment solver)
 - MCP 2026-07-28 + legacy 2025-11-25 / 2025-06-18 / 2025-03-26 / 2024-11-05 conformance
 - Every tool's output validates against its `outputSchema`
-- Mutation testing: every injected bug is caught
+- Mutation testing: `pnpm test:mutate` injects known bugs and lists any the tests miss
 - Model evals: questions answered by agents using only these tools, graded against raw Sleeper data
 
 See [docs/coverage.csv](docs/coverage.csv) (every endpoint → tool → test) and [docs/CONSTRAINTS.md](docs/CONSTRAINTS.md).
@@ -52,14 +51,15 @@ See [docs/coverage.csv](docs/coverage.csv) (every endpoint → tool → test) an
 
 ```bash
 pnpm install --frozen-lockfile && pip install numpy scipy
-pnpm test                     # runs against live Sleeper data, locally
-pnpm dev                      # local server at http://localhost:8787/mcp
-pnpm worker:deploy            # op run over app.env (1Password); or push to main (CI deploys)
-pnpm worker:deploy:dev        # dev copy, op run over app.dev.env; or push any branch but main (CI deploys)
+pnpm test               # runs against live Sleeper data, locally
+pnpm deploy:local       # local server at http://localhost:8787/mcp
+pnpm deploy:prod        # op run over app.prod.env (1Password); CI runs it on a merge to main
+pnpm deploy:dev         # dev copy, op run over app.dev.env; or merge to develop (CI deploys)
 ```
 
 The dev copy is a separate Worker, `sleeper-mcp-server-dev`, at
-`https://dev.sleeper-mcp-server.mccorlabs.com/mcp`. A push to any branch except
-`main` deploys it; merging to `main` deploys the live server.
+`https://dev.sleeper-mcp-server.mccorlabs.com/mcp`. A merge to `develop` deploys it; a merge to
+`main` deploys the live server. Feature branches open pull requests into `develop`, which only run
+the tests, and only `develop` merges into `main`.
 
 MIT licensed. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
