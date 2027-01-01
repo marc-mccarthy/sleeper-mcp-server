@@ -40,6 +40,8 @@ jobs:
         run: node test/protocol.mjs
       - name: No-matchup reasons
         run: node test/matchup_reasons.mjs
+      - name: Cases live data may lack
+        run: node test/fixed_data.mjs
       - name: Behaviour invariants
         run: node test/invariants.mjs
       - name: Output schemas
