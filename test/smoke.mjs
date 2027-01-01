@@ -23,3 +23,4 @@ const d = await modern("draft");
 const dr=(await call("get_drafts",{league_id:L})).structuredContent.drafts[0];
 for (const [t,a] of [["get_draft",{draft_id:dr.draft_id}],["get_draft_picks",{draft_id:dr.draft_id,limit:3}]]){const r=await call(t,a);if(r.isError)bad++;console.log(r.isError?"ERR":"ok ",t,JSON.stringify(r.structuredContent||r.content).slice(0,300));}
 console.log("errors:",bad);
+if (bad) process.exitCode = 1;
