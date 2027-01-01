@@ -17,8 +17,8 @@
     "deploy:local": "wrangler dev",
     "deploy:prod": "op run --env-file=app.prod.env -- node scripts/deploy.mjs",
     "deploy:dev": "op run --env-file=app.dev.env -- node scripts/deploy.mjs",
-    "logs:dev": "op run --env-file=app.dev.env -- sh -c 'pnpm exec wrangler tail \"$WORKER_NAME\" --format pretty'",
-    "logs:prod": "op run --env-file=app.prod.env -- sh -c 'pnpm exec wrangler tail \"$WORKER_NAME\" --format pretty'"
+    "logs:dev": "op run --no-masking --env-file=app.dev.env -- sh -c 'pnpm exec wrangler tail \"$WORKER_NAME\" --format pretty'",
+    "logs:prod": "op run --no-masking --env-file=app.prod.env -- sh -c 'pnpm exec wrangler tail \"$WORKER_NAME\" --format pretty'"
   },
   "devDependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
