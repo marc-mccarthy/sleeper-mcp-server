@@ -1,6 +1,6 @@
 // Cases the live data does not always contain, on made-up Sleeper replies. Always runs the local worker.
 delete process.env.MCP_URL;
-const NFL = "100000001", NBA = "100000002";
+const NFL = "100000001", NBA = "100000002", MISSING = "100000009";
 const P = (id, name, position, extra = {}) => [id, { player_id: id, full_name: name, position, fantasy_positions: [position], team: "KC", active: true, status: "Active", ...extra }];
 const row = (player_id, stats, extra = {}) => ({ player_id, stats, season: "2026", week: 5, team: "KC", opponent: "LV", player: {}, ...extra });
 const league = (league_id, sport, roster_positions, scoring_settings) => ({ league_id, sport, season: "2026", status: "in_season", name: sport, roster_positions, scoring_settings, settings: { leg: 5 } });
@@ -10,7 +10,9 @@ const REPLIES = [
   [/\/state\//, { season: "2026", week: 5, leg: 5, season_type: "regular" }],
   [new RegExp(`/league/${NFL}$`), league(NFL, "nfl", ["RB", "BN"], { rush_yd: 0.1 })],
   [new RegExp(`/league/${NBA}$`), league(NBA, "nba", ["PG", "BN"], { pts: 1, bonus_pt_40p: 5, ast: 1.125 })],
-  [/\/rosters$/, rosters],
+  [new RegExp(`/league/${NBA}/rosters$`), [{ roster_id: 4, owner_id: "1", players: ["11", "31"], starters: ["31"] }]],
+  [new RegExp(`/league/${NFL}/rosters$`), rosters],
+  [/\/players\/nba\/trending\//, ["31", "32"].map((player_id, i) => ({ player_id, count: 9 - i }))],
   [/\/players\/nfl\/trending\//, ["11", "12", "13", "21"].map((player_id, i) => ({ player_id, count: 9 - i }))],
   [/\/players\/nfl$/, Object.fromEntries([P("11", "On Roster", "RB"), P("12", "On Reserve", "RB"), P("13", "On Taxi", "RB"), P("21", "Low", "RB", { search_rank: 1 }), P("22", "High", "RB", { search_rank: 9 }), P("23", "Mid Late", "RB", { search_rank: 8 }), P("24", "Mid Early", "RB", { search_rank: 2 }), P("25", "No Projection", "RB", { search_rank: 3 }), P("26", "Listed Out", "RB", { injury_status: "Out" }), P("27", "Out This Week", "RB"), P("28", "Not Active", "RB", { status: "Inactive" }), P("29", "Questionable", "RB", { injury_status: "Questionable" }), P("41", "Retired", "RB", { active: false }), P("42", "No Team", "RB", { team: null })])],
   [/\/players\/nba$/, Object.fromEntries([P("31", "Three Games", "PG"), P("32", "One Game", "PG"), P("33", "Rounded Each Game", "PG"), P("34", "Sat One Out", "PG")])],
@@ -20,6 +22,7 @@ const REPLIES = [
 ];
 globalThis.fetch = async (url) => {
   SEEN.push(decodeURIComponent(String(url)));
+  if (String(url).includes(`/league/${MISSING}`)) return new Response("null", { status: 404 });
   const hit = REPLIES.find(([re]) => re.test(String(url).split("?")[0]));
   if (!hit) throw new Error("fixed_data: no reply for " + url);
   return new Response(JSON.stringify(hit[1]), { status: 200 });
@@ -37,6 +40,10 @@ t("free agents: injured and inactive players only when asked for", hurt.map((p) 
 
 const trend = (await get("get_trending_players", { league_id: NFL })).players;
 t("trending: only a player on no roster, reserve or taxi is a free agent", trend.map((p) => [p.id, p.free_agent, p.rostered_by]), [["11", false, 1], ["12", false, 1], ["13", false, 1], ["21", true, null]]);
+const hoops = await get("get_trending_players", { league_id: NBA });
+t("trending: a league decides the sport", [hoops.sport, hoops.players.map((p) => [p.id, p.free_agent, p.rostered_by])], ["nba", [["31", false, 4], ["32", true, null]]]);
+const lost = await call("get_trending_players", { league_id: MISSING });
+t("trending: an unknown league is an error, not a league of free agents", [lost.isError, lost.content[0].text], [true, `League ${MISSING} not found`]);
 t("trending without a league has no free-agent flag", (await get("get_trending_players", {})).players.some((p) => "free_agent" in p), false);
 
 const nfl = await get("get_player_stats", { league_id: NFL, week: 5 });

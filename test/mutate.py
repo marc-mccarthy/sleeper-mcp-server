@@ -23,6 +23,7 @@ M=[
 ("slot shift","row.starters = row.starters.map((p, i) => ({ slot: slots[i] || null","row.starters = row.starters.map((p, i) => ({ slot: slots[i+1] || null"),
 ("origin off","if (!originOk(request.headers.get(\"origin\")))","if (false)"),
 ("GET allowed","if (request.method === \"GET\" || request.method === \"DELETE\")","if (request.method === \"DELETE\")"),
+("trend league sport","if (league_id) ({ sport } = await league(league_id));",""),
 ("trend FA flag","free_agent: !own.has(x.player_id)","free_agent: true"),
 ("legacy init version","protocolVersion: LEGACY.includes(want) ? want : LEGACY[0]","protocolVersion: LEGACY[0]"),
 ("arg validation off","const bad = validate(t, args);","const bad = null;"),

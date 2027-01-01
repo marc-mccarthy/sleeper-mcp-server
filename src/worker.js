@@ -539,8 +539,9 @@ const tools = {
 	},
 	get_trending_players: {
 		title: "Trending players", description: "Most added or dropped players across all Sleeper leagues over the last N hours (default 24). Data from Sleeper; credit Sleeper when shown. Trends exist for nfl and nba.",
-		props: { sport: SPORT, type: S("string", { enum: ["add", "drop"], default: "add" }), lookback_hours: S("integer", { minimum: 1, maximum: 168, default: 24 }), limit: LIMIT(200, 25), league_id: S("string", { pattern: "^\\d{6,25}$", description: "Optional: mark which trending players are free agents in this league." }) }, required: [], out: O({ sport: { type: "string" }, type: { type: "string" }, players: A(), attribution: { type: "string" } }), ttl: 300,
+		props: { sport: SPORT, type: S("string", { enum: ["add", "drop"], default: "add" }), lookback_hours: S("integer", { minimum: 1, maximum: 168, default: 24 }), limit: LIMIT(200, 25), league_id: S("string", { pattern: "^\\d{6,25}$", description: "Optional: mark which trending players are free agents in this league; its sport is used." }) }, required: [], out: O({ sport: { type: "string" }, type: { type: "string" }, players: A(), attribution: { type: "string" } }), ttl: 300,
 		run: async ({ sport = "nfl", type = "add", lookback_hours = 24, limit = 25, league_id }) => {
+			if (league_id) ({ sport } = await league(league_id));
 			const [t, P, rosters] = await Promise.all([v1(`/players/${sport}/trending/${type}?lookback_hours=${lookback_hours}&limit=${limit}`, 300), players(sport), league_id ? v1("/league/" + league_id + "/rosters") : null]);
 			const own = new Map(); for (const r of rosters || []) for (const x of [...(r.players || []), ...(r.reserve || []), ...(r.taxi || [])]) own.set(x, r.roster_id);
 			return { sport, type, lookback_hours, attribution: "Trending data from Sleeper (sleeper.com)", players: (t || []).map((x) => ({ ...label(P, x.player_id, null, sport), count: x.count, ...(league_id ? { rostered_by: own.get(x.player_id) ?? null, free_agent: !own.has(x.player_id) } : {}) })) };
