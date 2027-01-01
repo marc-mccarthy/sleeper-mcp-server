@@ -29,7 +29,7 @@ M=[
 ("TEAM rows leak","if (!POSU && /^TEAM_/.test(id)) continue;",""),
 ("history total","Math.round(weeks.reduce((x, w) => x + (w.points || 0), 0) * 100) / 100","weeks.length"),
 ]
-CHECKS=[["test/protocol.mjs"],["test/invariants.mjs"],["test/parity.mjs","1389752965882998784"],["test/parity_nba2.mjs","1404691740555841536"]]
+CHECKS=[["test/fixed_data.mjs"],["test/protocol.mjs"],["test/invariants.mjs"],["test/parity.mjs","1389752965882998784"],["test/parity_nba2.mjs","1404691740555841536"]]
 def passes(): return all(subprocess.run(["node",*c],capture_output=True,timeout=400).returncode==0 for c in CHECKS)
 if not passes(): sys.exit("mutation: the unmodified code fails its checks, so no result would mean anything")
 caught=0
