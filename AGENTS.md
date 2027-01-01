@@ -1,13 +1,13 @@
 # sleeper-mcp-server
 
-Created: 2026-11-10 · Last updated: 2026-12-24
+Created: 2026-11-10 · Last updated: 2026-12-31
 
 ## Commands
 
 ```bash
 pnpm install --frozen-lockfile && pip install numpy scipy
 pnpm test              # the whole suite, in process, against live Sleeper data
-node test/protocol.mjs # one test file; the same for any .mjs file in test/
+node test/protocol.mjs # one test file; parity.mjs and parity_nba2.mjs also need league ids, as in test:parity
 pnpm test:parity       # scoring parity against Sleeper's own numbers
 pnpm test:mutate       # mutation tests (python3 test/mutate.py and test/mutate_advice.py)
 pnpm test:live         # the suite against the production Worker, through op run
@@ -27,6 +27,7 @@ There is no lint or typecheck script.
 ## Gotchas
 
 - The tests call Sleeper's real API, so they need the network. With `MCP_URL` set they test the server at that
-  address in place of `src/worker.js`.
+  address in place of `src/worker.js`, except `scope.mjs`, `matchup_reasons.mjs` and `first_downs.mjs`, which always
+  read the local code. `sdk_client.mjs` runs only with `MCP_URL` set.
 - `name` in `wrangler.jsonc` is only the default for `pnpm deploy:local`. A deploy takes the Worker name from
   `WORKER_NAME` in the env file (`scripts/deploy.mjs`).
