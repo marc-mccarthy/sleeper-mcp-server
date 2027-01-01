@@ -43,3 +43,4 @@ try:
 finally:
     open(SRC,"w").write(orig)
 print(f"mutation: {caught}/{len(M)} caught")
+if caught<len(M): sys.exit(1)
