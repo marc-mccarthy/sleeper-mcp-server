@@ -26,7 +26,7 @@ There is no lint or typecheck script.
 
 ## Gotchas
 
-- The tests call Sleeper's real API, so they need the network. With `MCP_URL` set they test the server at that
+- The tests call Sleeper's real API, so they need the network; `fixed_data.mjs` and `matchup_reasons.mjs` do not. With `MCP_URL` set they test the server at that
   address in place of `src/worker.js`, except `scope.mjs`, `matchup_reasons.mjs`, `fixed_data.mjs` and `first_downs.mjs`,
   which always read the local code. `sdk_client.mjs` runs only with `MCP_URL` set.
 - `name` in `wrangler.jsonc` is only the default for `pnpm deploy:local`. A deploy takes the Worker name from
