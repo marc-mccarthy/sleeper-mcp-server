@@ -1,5 +1,6 @@
-import subprocess,sys
-SRC="src/worker.js"; orig=open(SRC).read()
+import sys
+sys.dont_write_bytecode=True
+from mutation import run
 M=[
 ("ignore slot eligibility","return p.positions.some((x) => elig[i].has(x)) ? -p.pts : BIG;","return -p.pts;"),
 ("start benched players","const cand = pool.filter((p) => p.pts != null && !p.benched);","const cand = pool.filter((p) => p.pts != null);"),
@@ -17,16 +18,4 @@ M=[
 ("verdict sign","const verdict = d > 2 && e > 2 ?","const verdict = -d > 2 && e > 2 ?"),
 ("prompts gone","const prompts = PROMPT_ORDER.map(","const prompts = [].map("),
 ]
-def passes(): return all(subprocess.run(["node",t],capture_output=True,timeout=1200).returncode==0 for t in ["test/fixed_data.mjs","test/advice.mjs"])
-if not passes(): sys.exit("advice mutation: the unmodified code fails its checks, so no result would mean anything")
-caught=0
-try:
-    for name,a,b in M:
-        if orig.count(a)!=1: print("SKIP(not unique)",name,orig.count(a)); continue
-        open(SRC,"w").write(orig.replace(a,b))
-        ok=passes()
-        print("SURVIVED" if ok else "CAUGHT",name,flush=True); caught+=not ok
-finally:
-    open(SRC,"w").write(orig)
-print(f"advice mutation: {caught}/{len(M)} caught")
-if caught<len(M): sys.exit(1)
+run("advice mutation",M,[["test/fixed_data.mjs"],["test/advice.mjs"]],1200)
